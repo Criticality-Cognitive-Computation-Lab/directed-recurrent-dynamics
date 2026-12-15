@@ -1,0 +1,146 @@
+[
+  {
+    "section": "matrix",
+    "metric": "InitialMatrixMedianNS",
+    "value": 2.3711037577811567e-06
+  },
+  {
+    "section": "matrix",
+    "metric": "TrainedFinalMatrixMedianNS",
+    "value": 1.1355860696227182e-06
+  },
+  {
+    "section": "matrix",
+    "metric": "TrainedDeltaMatrixMedianNS",
+    "value": 0.0
+  },
+  {
+    "section": "matrix",
+    "metric": "TrainedDeltaMatrixAbsP99NS",
+    "value": 10.298363268375395
+  },
+  {
+    "section": "condition_summary",
+    "condition": "Plasticity_only",
+    "metric": "forward_change_uS",
+    "median": 2.0665871170721,
+    "q25": 1.4494028309169,
+    "q75": 2.9577820636666003,
+    "n": 50
+  },
+  {
+    "section": "condition_summary",
+    "condition": "Plasticity_only",
+    "metric": "reverse_change_uS",
+    "median": 1.858527376646,
+    "q25": 1.4046330626064,
+    "q75": 2.5673757781168,
+    "n": 50
+  },
+  {
+    "section": "condition_summary",
+    "condition": "Plasticity_only",
+    "metric": "off_path_change_uS",
+    "median": 2.2043770316030997,
+    "q25": 1.7154331742684,
+    "q75": 2.4595417696788,
+    "n": 50
+  },
+  {
+    "section": "condition_summary",
+    "condition": "Plasticity_only",
+    "metric": "direction_alignment",
+    "median": -0.0463284043089158,
+    "q25": -0.7484293196006977,
+    "q75": 0.7847752223845803,
+    "n": 50
+  },
+  {
+    "section": "condition_summary",
+    "condition": "Trajectory_trained",
+    "metric": "forward_change_uS",
+    "median": 9.8865828142988,
+    "q25": 9.5396318470183,
+    "q75": 10.1283422724198,
+    "n": 50
+  },
+  {
+    "section": "condition_summary",
+    "condition": "Trajectory_trained",
+    "metric": "reverse_change_uS",
+    "median": 1.7206558481526,
+    "q25": 1.1084529626701,
+    "q75": 2.3089763058259,
+    "n": 50
+  },
+  {
+    "section": "condition_summary",
+    "condition": "Trajectory_trained",
+    "metric": "off_path_change_uS",
+    "median": 3.6911039849417997,
+    "q25": 2.8769079168741998,
+    "q75": 4.2134571733653,
+    "n": 50
+  },
+  {
+    "section": "condition_summary",
+    "condition": "Trajectory_trained",
+    "metric": "direction_alignment",
+    "median": 0.9943274297545472,
+    "q25": 0.9854582282552912,
+    "q75": 0.999039877546452,
+    "n": 50
+  },
+  {
+    "section": "paired_test",
+    "metric": "ForwardVsReverse",
+    "family": "trajectory_specific_selectivity",
+    "comparison": "contrast forward vs reverse",
+    "median_difference": 8.283117958003201,
+    "ci_low": 7.7744645895538,
+    "ci_high": 8.5466934235347,
+    "p_holm": 5.3290705182007506e-15,
+    "rank_biserial": 1.0,
+    "n_positive": 50,
+    "n": 50
+  },
+  {
+    "section": "paired_test",
+    "metric": "ForwardVsOffPath",
+    "family": "trajectory_specific_selectivity",
+    "comparison": "contrast forward vs off_path",
+    "median_difference": 6.161830644945599,
+    "ci_low": 5.7454634092086,
+    "ci_high": 6.5854091061297995,
+    "p_holm": 5.3290705182007506e-15,
+    "rank_biserial": 1.0,
+    "n_positive": 50,
+    "n": 50
+  },
+  {
+    "section": "paired_test",
+    "metric": "DirectionAlignmentTrainingEffect",
+    "family": "trained_vs_plasticity_only",
+    "comparison": "Trajectory_trained - Plasticity_only: direction_alignment",
+    "median_difference": 1.046120279920594,
+    "ci_low": 0.5612646007379993,
+    "ci_high": 1.3968435974384792,
+    "p_holm": 1.6360246490876309e-12,
+    "rank_biserial": 0.9701960784313726,
+    "n_positive": 47,
+    "n": 50
+  },
+  {
+    "section": "paired_test",
+    "metric": "ForwardTrainingEffect",
+    "family": "trained_vs_plasticity_only",
+    "comparison": "Trajectory_trained - Plasticity_only: forward_change_uS",
+    "median_difference": 7.658240586561,
+    "ci_low": 7.2853209143475,
+    "ci_high": 8.2060814785223,
+    "p_holm": 7.105427357601002e-15,
+    "rank_biserial": 1.0,
+    "n_positive": 50,
+    "n": 50
+  }
+]

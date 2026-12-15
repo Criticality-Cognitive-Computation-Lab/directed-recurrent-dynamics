@@ -1,0 +1,4 @@
+condition_a,condition_b,alternative,statistic,pvalue,median_difference,n_positive,n,p_holm
+Trajectory_trained,Plasticity_only,greater,1159.5,2.3271854981708148e-07,6.8181818181818175,39,50,4.6543709963416296e-07
+Trajectory_trained,Raw,greater,1223.5,6.049548883490867e-10,9.469696969696969,48,50,1.8148646650472602e-09
+Plasticity_only,Raw,two-sided,84.0,4.164095970695791e-06,1.5151515151515151,33,50,4.164095970695791e-06

@@ -1,0 +1,13 @@
+POST-OFFSET E->E SILENCING: MANUSCRIPT VALUES
+Included trained-network realizations: 40/50
+Excluded by prespecified formal E/I rate QC: 10
+
+PAIRED EFFECTS (intact minus silenced):
+- Cue-on path activity: intact median=3.317927; silenced median=3.306893; median paired difference=0.000000; 95% bootstrap CI=[0.000000, 0.000000]; one-sided paired sign-flip p=0.37472813; fraction intact>silenced=0.050; n=40.
+- Cue-on trajectory selectivity: intact median=0.937791; silenced median=0.931039; median paired difference=0.000000; 95% bootstrap CI=[0.000000, 0.000000]; one-sided paired sign-flip p=0.49897251; fraction intact>silenced=0.025; n=40.
+- Cue-off path minus off-path activity: intact median=0.991978; silenced median=0.419035; median paired difference=0.513933; 95% bootstrap CI=[0.167771, 0.775045]; one-sided paired sign-flip p=4.999975e-06; fraction intact>silenced=0.775; n=40.
+- Cue-off trajectory selectivity: intact median=0.603275; silenced median=0.176253; median paired difference=0.373587; 95% bootstrap CI=[0.238568, 0.442034]; one-sided paired sign-flip p=4.999975e-06; fraction intact>silenced=0.775; n=40.
+- Late cue-off trajectory selectivity: intact median=0.690482; silenced median=0.353917; median paired difference=0.287248; 95% bootstrap CI=[0.123453, 0.427322]; one-sided paired sign-flip p=0.039089805; fraction intact>silenced=0.700; n=40.
+- Positive hidden-path fraction: intact median=0.858974; silenced median=0.576923; median paired difference=0.205128; 95% bootstrap CI=[0.166667, 0.282051]; one-sided paired sign-flip p=4.999975e-06; fraction intact>silenced=0.825; n=40.
+- Cue-off position-tracking Kendall tau: intact median=0.350877; silenced median=0.048990; median paired difference=0.307401; 95% bootstrap CI=[0.194697, 0.412955]; one-sided paired sign-flip p=4.999975e-06; fraction intact>silenced=0.850; n=40.
+- Cue-off forward-minus-reverse evidence: intact median=0.434206; silenced median=-0.010835; median paired difference=0.423949; 95% bootstrap CI=[0.161708, 0.655173]; one-sided paired sign-flip p=1.4999925e-05; fraction intact>silenced=0.825; n=40.

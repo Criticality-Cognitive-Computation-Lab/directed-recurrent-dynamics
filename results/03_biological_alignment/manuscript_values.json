@@ -1,0 +1,322 @@
+[
+  {
+    "section": "bio",
+    "metric": "reliability",
+    "group": "Macaque",
+    "epoch": "visible",
+    "value": 0.9077564477920532,
+    "note": ""
+  },
+  {
+    "section": "bio",
+    "metric": "reliability",
+    "group": "Macaque",
+    "epoch": "occluded",
+    "value": 0.8994350433349609,
+    "note": ""
+  },
+  {
+    "section": "bio",
+    "metric": "same_epoch_tau",
+    "group": "Macaque",
+    "epoch": "visible",
+    "value": 0.7341182225253491,
+    "note": ""
+  },
+  {
+    "section": "bio",
+    "metric": "cross_epoch_tau",
+    "group": "Macaque",
+    "epoch": "visible",
+    "value": -0.0184182335598436,
+    "note": ""
+  },
+  {
+    "section": "bio",
+    "metric": "same_epoch_tau",
+    "group": "Macaque",
+    "epoch": "occluded",
+    "value": 0.7596335315939039,
+    "note": ""
+  },
+  {
+    "section": "bio",
+    "metric": "cross_epoch_tau",
+    "group": "Macaque",
+    "epoch": "occluded",
+    "value": -0.1313293992092633,
+    "note": ""
+  },
+  {
+    "section": "snn",
+    "metric": "reliability",
+    "group": "Raw",
+    "epoch": "visible",
+    "value": 0.9064128001530964,
+    "note": "IQR 0.905-0.908"
+  },
+  {
+    "section": "snn",
+    "metric": "reliability",
+    "group": "Raw",
+    "epoch": "occluded",
+    "value": 0.8876914978027344,
+    "note": "IQR 0.884-0.891"
+  },
+  {
+    "section": "snn",
+    "metric": "same_epoch_tau",
+    "group": "Raw",
+    "epoch": "visible",
+    "value": 0.8364276252246361,
+    "note": ""
+  },
+  {
+    "section": "snn",
+    "metric": "cross_epoch_tau",
+    "group": "Raw",
+    "epoch": "visible",
+    "value": 0.053532159259785,
+    "note": ""
+  },
+  {
+    "section": "snn",
+    "metric": "specificity",
+    "group": "Raw",
+    "epoch": "visible",
+    "value": 0.7792154408467649,
+    "note": "p=1.91e-06"
+  },
+  {
+    "section": "snn",
+    "metric": "same_epoch_tau",
+    "group": "Raw",
+    "epoch": "occluded",
+    "value": 0.8462770372055481,
+    "note": ""
+  },
+  {
+    "section": "snn",
+    "metric": "cross_epoch_tau",
+    "group": "Raw",
+    "epoch": "occluded",
+    "value": 0.0208903039419908,
+    "note": ""
+  },
+  {
+    "section": "snn",
+    "metric": "specificity",
+    "group": "Raw",
+    "epoch": "occluded",
+    "value": 0.8278854091623994,
+    "note": "p=1.91e-06"
+  },
+  {
+    "section": "snn",
+    "metric": "reliability",
+    "group": "Plasticity_only",
+    "epoch": "visible",
+    "value": 0.9051549434661864,
+    "note": "IQR 0.904-0.909"
+  },
+  {
+    "section": "snn",
+    "metric": "reliability",
+    "group": "Plasticity_only",
+    "epoch": "occluded",
+    "value": 0.8855796232819557,
+    "note": "IQR 0.863-0.898"
+  },
+  {
+    "section": "snn",
+    "metric": "same_epoch_tau",
+    "group": "Plasticity_only",
+    "epoch": "visible",
+    "value": 0.836135719509976,
+    "note": ""
+  },
+  {
+    "section": "snn",
+    "metric": "cross_epoch_tau",
+    "group": "Plasticity_only",
+    "epoch": "visible",
+    "value": -0.1561383568620803,
+    "note": ""
+  },
+  {
+    "section": "snn",
+    "metric": "specificity",
+    "group": "Plasticity_only",
+    "epoch": "visible",
+    "value": 0.9880557246286454,
+    "note": "p=1.91e-06"
+  },
+  {
+    "section": "snn",
+    "metric": "same_epoch_tau",
+    "group": "Plasticity_only",
+    "epoch": "occluded",
+    "value": 0.8206267386945997,
+    "note": ""
+  },
+  {
+    "section": "snn",
+    "metric": "cross_epoch_tau",
+    "group": "Plasticity_only",
+    "epoch": "occluded",
+    "value": -0.1908637915356347,
+    "note": ""
+  },
+  {
+    "section": "snn",
+    "metric": "specificity",
+    "group": "Plasticity_only",
+    "epoch": "occluded",
+    "value": 0.9908682472452346,
+    "note": "p=1.91e-06"
+  },
+  {
+    "section": "snn",
+    "metric": "reliability",
+    "group": "Trajectory_trained",
+    "epoch": "visible",
+    "value": 0.9160904809832573,
+    "note": "IQR 0.913-0.921"
+  },
+  {
+    "section": "snn",
+    "metric": "reliability",
+    "group": "Trajectory_trained",
+    "epoch": "occluded",
+    "value": 0.8836158812046051,
+    "note": "IQR 0.862-0.907"
+  },
+  {
+    "section": "snn",
+    "metric": "same_epoch_tau",
+    "group": "Trajectory_trained",
+    "epoch": "visible",
+    "value": 0.8555178051800958,
+    "note": ""
+  },
+  {
+    "section": "snn",
+    "metric": "cross_epoch_tau",
+    "group": "Trajectory_trained",
+    "epoch": "visible",
+    "value": 0.0437545677672439,
+    "note": ""
+  },
+  {
+    "section": "snn",
+    "metric": "specificity",
+    "group": "Trajectory_trained",
+    "epoch": "visible",
+    "value": 0.8103774120448578,
+    "note": "p=1.53e-05"
+  },
+  {
+    "section": "snn",
+    "metric": "same_epoch_tau",
+    "group": "Trajectory_trained",
+    "epoch": "occluded",
+    "value": 0.8281228215501658,
+    "note": ""
+  },
+  {
+    "section": "snn",
+    "metric": "cross_epoch_tau",
+    "group": "Trajectory_trained",
+    "epoch": "occluded",
+    "value": 0.0549217762437943,
+    "note": ""
+  },
+  {
+    "section": "snn",
+    "metric": "specificity",
+    "group": "Trajectory_trained",
+    "epoch": "occluded",
+    "value": 0.7649268341749351,
+    "note": "p=1.53e-05"
+  },
+  {
+    "section": "decoder",
+    "metric": "pearson_r",
+    "group": "Macaque",
+    "epoch": "visible",
+    "value": 0.8723829287892447,
+    "note": "dim=x0; p=0.005"
+  },
+  {
+    "section": "decoder",
+    "metric": "pearson_r",
+    "group": "Macaque",
+    "epoch": "visible",
+    "value": 0.893761611270898,
+    "note": "dim=y0; p=0.005"
+  },
+  {
+    "section": "decoder",
+    "metric": "pearson_r",
+    "group": "Macaque",
+    "epoch": "visible",
+    "value": 0.869380223764601,
+    "note": "dim=dx; p=0.005"
+  },
+  {
+    "section": "decoder",
+    "metric": "pearson_r",
+    "group": "Macaque",
+    "epoch": "visible",
+    "value": 0.9186482709575666,
+    "note": "dim=dy; p=0.005"
+  },
+  {
+    "section": "decoder",
+    "metric": "pearson_r",
+    "group": "Macaque",
+    "epoch": "visible",
+    "value": 0.9334841103547332,
+    "note": "dim=target_y; p=0.005"
+  },
+  {
+    "section": "decoder",
+    "metric": "pearson_r",
+    "group": "Macaque",
+    "epoch": "occluded",
+    "value": 0.4451790364649255,
+    "note": "dim=x0; p=0.005"
+  },
+  {
+    "section": "decoder",
+    "metric": "pearson_r",
+    "group": "Macaque",
+    "epoch": "occluded",
+    "value": 0.8455603270658151,
+    "note": "dim=y0; p=0.005"
+  },
+  {
+    "section": "decoder",
+    "metric": "pearson_r",
+    "group": "Macaque",
+    "epoch": "occluded",
+    "value": 0.9473720475629008,
+    "note": "dim=dx; p=0.005"
+  },
+  {
+    "section": "decoder",
+    "metric": "pearson_r",
+    "group": "Macaque",
+    "epoch": "occluded",
+    "value": 0.9113517587414164,
+    "note": "dim=dy; p=0.005"
+  },
+  {
+    "section": "decoder",
+    "metric": "pearson_r",
+    "group": "Macaque",
+    "epoch": "occluded",
+    "value": 0.938722493124867,
+    "note": "dim=target_y; p=0.005"
+  }
+]

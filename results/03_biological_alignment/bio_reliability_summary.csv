@@ -1,0 +1,3 @@
+epoch,n_candidates,k_selected,k_best,selected_cv_tau,split_half_tau_median,mean_condition_order_fit,order_shuffle_p,passed_tau_threshold
+visible,929,110,110,0.7117488384246826,0.9077564477920532,0.7426943778991699,0.000999000999000999,False
+occluded,957,60,60,0.7437297105789185,0.8994350433349609,0.7681264877319336,0.000999000999000999,False

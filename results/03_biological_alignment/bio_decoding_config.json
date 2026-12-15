@@ -1,0 +1,8 @@
+{
+  "dataset": "${MENTALPONG_ROOT}/prep/mental_pong_canonical_all_hand_occ_reliable.npz",
+  "feature_units": "all",
+  "n_permutations": 200,
+  "n_splits": 5,
+  "note": "Observed decoding uses the specified pipeline: per-condition peak-time ranks, five-fold held-out ridge decoding, and all preprocessing fit inside each training fold.",
+  "tie_method": "ordinal"
+}

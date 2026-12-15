@@ -1,0 +1,17 @@
+scope,metric,condition,median,ci_low,ci_high,n,median_difference,p_holm
+across_prefixes,early_late_alignment,Raw,-0.1858396753650242,-0.2957848796962611,-0.1222448524206525,50,,
+across_prefixes,early_late_alignment,Plasticity_only,-0.148614312696429,-0.2890086887366345,-0.0164506625682784,50,,
+across_prefixes,early_late_alignment,Trajectory_trained,0.2896384020424973,0.1184326518240936,0.3883464146935265,50,,
+across_prefixes_test,early_late_alignment,Trajectory_trained>Plasticity_only,,0.3552996944834601,0.5274982227192196,50,0.4567393898243535,1.4895306321704993e-08
+across_prefixes_test,early_late_alignment,Trajectory_trained>Raw,,0.2651713579105308,0.5450199035858029,50,0.3730287978390725,2.8824815423433847e-08
+prefix2,early_late_alignment,Raw,0.3655025741212713,0.0932745254830437,0.6390288252067022,50,,
+prefix2,early_late_alignment,Plasticity_only,-0.5850645163965793,-0.6832999322052107,-0.282544005047721,50,,
+prefix2,early_late_alignment,Trajectory_trained,0.8239207384943372,0.4190784566388548,0.9348316979753866,50,,
+across_prefixes,local_displacement_alignment,Raw,0.016968021766324,0.0065141667155133,0.0308035923395609,50,,
+across_prefixes,local_displacement_alignment,Plasticity_only,0.0173825556042718,-0.0056545793000172,0.0412652293735767,50,,
+across_prefixes,local_displacement_alignment,Trajectory_trained,0.15021401811199,0.1367775648675169,0.1822051757126624,50,,
+across_prefixes_test,local_displacement_alignment,Trajectory_trained>Plasticity_only,,0.0899842195286037,0.16385271348462,50,0.1334681192042947,2.7267077484793845e-13
+across_prefixes_test,local_displacement_alignment,Trajectory_trained>Raw,,0.1158903190849413,0.1597747325834269,50,0.1354034701276495,3.552713678800501e-15
+prefix2,local_displacement_alignment,Raw,0.0245414377976299,0.0143525982914884,0.0458867841793561,50,,
+prefix2,local_displacement_alignment,Plasticity_only,-0.0030747422224487,-0.015114858606715,0.0299757335977041,50,,
+prefix2,local_displacement_alignment,Trajectory_trained,0.1765322041146663,0.1391721770914078,0.2660305427800075,50,,

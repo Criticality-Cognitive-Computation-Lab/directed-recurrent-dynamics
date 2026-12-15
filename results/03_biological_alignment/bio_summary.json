@@ -1,0 +1,39 @@
+{
+  "dataset": "${MENTALPONG_ROOT}/prep/mental_pong_canonical_all_hand_occ_reliable.npz",
+  "example_condition_zero_based": 66,
+  "fixed_unit_split_half_note": "Unit identities are selected on the full dataset, following the fixed-unit analysis; orders are independently estimated from random condition halves.",
+  "n_common_units": 16,
+  "occluded": {
+    "epoch": "occluded",
+    "k_best": 60,
+    "k_selected": 60,
+    "mean_condition_order_fit": 0.7681264877319336,
+    "n_candidates": 957,
+    "order_shuffle_p": 0.000999000999000999,
+    "passed_tau_threshold": false,
+    "selected_cv_tau": 0.7437297105789185,
+    "split_half_tau_median": 0.8994350433349609
+  },
+  "occluded_condition_similarity_median_offdiag": 0.6474575996398926,
+  "occluded_order_on_visible_tau_full_data": -0.1313413643579707,
+  "shape": [
+    79,
+    1889,
+    100
+  ],
+  "visible": {
+    "epoch": "visible",
+    "k_best": 110,
+    "k_selected": 110,
+    "mean_condition_order_fit": 0.7426943778991699,
+    "n_candidates": 929,
+    "order_shuffle_p": 0.000999000999000999,
+    "passed_tau_threshold": false,
+    "selected_cv_tau": 0.7117488384246826,
+    "split_half_tau_median": 0.9077564477920532
+  },
+  "visible_condition_similarity_median_offdiag": 0.5989991426467896,
+  "visible_occluded_common_unit_tau": -0.08333333333333334,
+  "visible_occluded_jaccard": 0.1038961038961039,
+  "visible_order_on_occluded_tau_full_data": -0.01877356044212786
+}

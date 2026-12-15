@@ -1,0 +1,17 @@
+section,metric,value,condition,median,q25,q75,n,family,comparison,median_difference,ci_low,ci_high,p_holm,rank_biserial,n_positive
+matrix,InitialMatrixMedianNS,2.3711037577811567e-06,,,,,,,,,,,,,
+matrix,TrainedFinalMatrixMedianNS,1.1355860696227182e-06,,,,,,,,,,,,,
+matrix,TrainedDeltaMatrixMedianNS,0.0,,,,,,,,,,,,,
+matrix,TrainedDeltaMatrixAbsP99NS,10.298363268375395,,,,,,,,,,,,,
+condition_summary,forward_change_uS,,Plasticity_only,2.0665871170721,1.4494028309169,2.9577820636666003,50.0,,,,,,,,
+condition_summary,reverse_change_uS,,Plasticity_only,1.858527376646,1.4046330626064,2.5673757781168,50.0,,,,,,,,
+condition_summary,off_path_change_uS,,Plasticity_only,2.2043770316030997,1.7154331742684,2.4595417696788,50.0,,,,,,,,
+condition_summary,direction_alignment,,Plasticity_only,-0.0463284043089158,-0.7484293196006977,0.7847752223845803,50.0,,,,,,,,
+condition_summary,forward_change_uS,,Trajectory_trained,9.8865828142988,9.5396318470183,10.1283422724198,50.0,,,,,,,,
+condition_summary,reverse_change_uS,,Trajectory_trained,1.7206558481526,1.1084529626701,2.3089763058259,50.0,,,,,,,,
+condition_summary,off_path_change_uS,,Trajectory_trained,3.6911039849417997,2.8769079168741998,4.2134571733653,50.0,,,,,,,,
+condition_summary,direction_alignment,,Trajectory_trained,0.9943274297545472,0.9854582282552912,0.999039877546452,50.0,,,,,,,,
+paired_test,ForwardVsReverse,,,,,,50.0,trajectory_specific_selectivity,contrast forward vs reverse,8.283117958003201,7.7744645895538,8.5466934235347,5.3290705182007506e-15,1.0,50.0
+paired_test,ForwardVsOffPath,,,,,,50.0,trajectory_specific_selectivity,contrast forward vs off_path,6.161830644945599,5.7454634092086,6.5854091061297995,5.3290705182007506e-15,1.0,50.0
+paired_test,DirectionAlignmentTrainingEffect,,,,,,50.0,trained_vs_plasticity_only,Trajectory_trained - Plasticity_only: direction_alignment,1.046120279920594,0.5612646007379993,1.3968435974384792,1.6360246490876309e-12,0.9701960784313726,47.0
+paired_test,ForwardTrainingEffect,,,,,,50.0,trained_vs_plasticity_only,Trajectory_trained - Plasticity_only: forward_change_uS,7.658240586561,7.2853209143475,8.2060814785223,7.105427357601002e-15,1.0,50.0

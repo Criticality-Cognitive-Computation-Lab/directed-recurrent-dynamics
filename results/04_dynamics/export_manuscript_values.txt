@@ -1,0 +1,19 @@
+FV / SPONTANEOUS--EVOKED ALIGNMENT: MANUSCRIPT VALUES
+
+FINAL CONDITION SUMMARIES
+- Raw: n=50; median=0.029757; IQR=[0.024571, 0.033566]; 95% bootstrap CI=[0.026948, 0.031325]; mean=0.029310; SD=0.006167.
+- Plasticity_only: n=50; median=0.081054; IQR=[0.064566, 0.106298]; 95% bootstrap CI=[0.075121, 0.095932]; mean=0.092003; SD=0.041617.
+- Trajectory_trained: n=50; median=0.153269; IQR=[0.111201, 0.265517]; 95% bootstrap CI=[0.131521, 0.181826]; mean=0.218723; SD=0.180696.
+
+Friedman: chi-square=86.560000; p=1.5985816e-19; n=50.
+
+PAIRED TESTS
+- Trajectory_trained vs Plasticity_only (greater, primary): median paired difference=0.073865; 95% bootstrap CI=[0.038601, 0.092587]; raw p=4.4276405e-10; Holm p=4.4276405e-10; rank-biserial=0.882353; positive=42/50.
+- Trajectory_trained vs Raw (greater, primary): median paired difference=0.126821; 95% bootstrap CI=[0.100145, 0.157023]; raw p=8.8817842e-16; Holm p=2.6645353e-15; rank-biserial=1.000000; positive=50/50.
+- Plasticity_only vs Raw (two-sided, exploratory): median paired difference=0.053976; 95% bootstrap CI=[0.045495, 0.069238]; raw p=1.7763568e-15; Holm p=3.5527137e-15; rank-biserial=1.000000; positive=50/50.
+
+CHECKPOINT CURVES (DESCRIPTIVE; seeds 999 and 1024 only)
+- Seed999 Plasticity_only: r10 FV=0.065817; r150 FV=0.092379; change=0.026562.
+- Seed999 Trajectory_trained: r10 FV=0.120926; r150 FV=0.603789; change=0.482863.
+- Seed1024 Plasticity_only: r10 FV=0.075756; r150 FV=0.074204; change=-0.001552.
+- Seed1024 Trajectory_trained: r10 FV=0.216882; r150 FV=0.327786; change=0.110905.

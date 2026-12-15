@@ -1,0 +1,7 @@
+metric,condition_a,condition_b,n,median_a_minus_b,ci_low,ci_high,p_signflip_greater,intervention,p_holm
+cue_off_path_minus_offpath,Trajectory_trained,Trajectory_symmetrized,20,-0.0132300462931967,-0.1631454822446147,0.386542904856376,0.0895791042089579,Trajectory_symmetrized,0.3583164168358316
+cue_off_trajectory_selectivity,Trajectory_trained,Trajectory_symmetrized,20,0.0446393771898154,-0.0935979159588023,0.3712315849538464,0.1135788642113578,Trajectory_symmetrized,0.3583164168358316
+cue_off_direction_tau,Trajectory_trained,Trajectory_symmetrized,20,0.0778288887126817,0.0209872630010385,0.3320999689142872,0.0014399856001439,Trajectory_symmetrized,0.0071999280007195
+cue_off_path_minus_offpath,Trajectory_trained,Trajectory_reversed,20,-0.0411235659580248,-0.2766559946482094,0.3625934698487608,0.2474275257247427,Trajectory_reversed,0.4948550514494854
+cue_off_trajectory_selectivity,Trajectory_trained,Trajectory_reversed,20,0.0268499274932536,-0.3448278842383173,0.1770336449753476,0.8336416635833641,Trajectory_reversed,0.8336416635833641
+cue_off_direction_tau,Trajectory_trained,Trajectory_reversed,20,0.417188543470171,0.2860398765495117,0.6915787031452905,9.99990000099999e-06,Trajectory_reversed,5.999940000599994e-05

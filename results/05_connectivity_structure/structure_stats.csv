@@ -1,0 +1,13 @@
+family,comparison,test,statistic,p_raw,p_holm,n,median_difference,ci_low,ci_high,rank_biserial,n_positive
+trained_metric_omnibus,forward vs reverse vs off_path,Friedman,94.36000000000001,3.235834818320301e-21,3.235834818320301e-21,50,,,,,
+trained_metric_pairwise,forward > reverse,"paired Wilcoxon, two-sided",0.0,1.7763568394002505e-15,5.329070518200751e-15,50,0.008165181254572901,0.007794336754064999,0.0083695585063369,1.0,50.0
+trained_metric_pairwise,forward > off_path,"paired Wilcoxon, two-sided",0.0,1.7763568394002505e-15,5.329070518200751e-15,50,0.0061490036167798495,0.005996075279163999,0.006404079416502201,1.0,50.0
+trained_metric_pairwise,reverse vs off_path,"paired Wilcoxon, two-sided",11.0,9.769962616701378e-14,9.769962616701378e-14,50,-0.00192819860401775,-0.00243142612665255,-0.0015308578776757,-0.9827450980392157,3.0
+trajectory_specific_selectivity_omnibus,trained-control contrast: forward vs reverse vs off_path,Friedman,87.96000000000004,7.938321539329934e-20,7.938321539329934e-20,50,,,,,
+trajectory_specific_selectivity,contrast forward vs reverse,"paired Wilcoxon, two-sided",0.0,1.7763568394002505e-15,5.329070518200751e-15,50,0.0082831179580032,0.00777446458955385,0.0085466934235347,1.0,50.0
+trajectory_specific_selectivity,contrast forward vs off_path,"paired Wilcoxon, two-sided",0.0,1.7763568394002505e-15,5.329070518200751e-15,50,0.0061618306449456,0.005745463409208651,0.0065854091061298995,1.0,50.0
+trajectory_specific_selectivity,contrast reverse vs off_path,"paired Wilcoxon, two-sided",73.0,7.237197507947712e-10,7.237197507947712e-10,50,-0.0016015200261513998,-0.0023627719743217,-0.0009862429845508,-0.8854901960784314,7.0
+trained_vs_plasticity_only,Trajectory_trained - Plasticity_only: forward_change_uS,"paired Wilcoxon, two-sided",0.0,1.7763568394002505e-15,7.105427357601002e-15,50,0.00765824058656105,0.0072853209143475,0.0082060814785223,1.0,50.0
+trained_vs_plasticity_only,Trajectory_trained - Plasticity_only: reverse_change_uS,"paired Wilcoxon, two-sided",428.0,0.04294367729928261,0.04294367729928261,50,-0.00042916229803785,-0.0010867965300652,0.00022274911766195023,-0.32862745098039214,22.0
+trained_vs_plasticity_only,Trajectory_trained - Plasticity_only: off_path_change_uS,"paired Wilcoxon, two-sided",75.0,8.855280952957401e-10,1.7710561905914801e-09,50,0.00147242389034095,0.0010038549463418772,0.001754022941124,0.8823529411764706,44.0
+trained_vs_plasticity_only,Trajectory_trained - Plasticity_only: direction_alignment,"paired Wilcoxon, two-sided",19.0,5.453415496958769e-13,1.6360246490876307e-12,50,1.046120279920594,0.5612646007379993,1.3968435974384792,0.9701960784313726,47.0

@@ -1,0 +1,25 @@
+STRUCTURAL CONNECTIVITY ANALYSIS
+Matched seeds: 50
+
+Plasticity_only      | Forward change           : median=+2.06659 nS [IQR +1.44940, +2.95778]
+Plasticity_only      | Reverse change           : median=+1.85853 nS [IQR +1.40463, +2.56738]
+Plasticity_only      | Direction-balanced off-trajectory change: median=+2.20438 nS [IQR +1.71543, +2.45954]
+Plasticity_only      | Direction alignment      : median=-0.04633 [IQR -0.74843, +0.78478]
+Trajectory_trained   | Forward change           : median=+9.88658 nS [IQR +9.53963, +10.12834]
+Trajectory_trained   | Reverse change           : median=+1.72066 nS [IQR +1.10845, +2.30898]
+Trajectory_trained   | Direction-balanced off-trajectory change: median=+3.69110 nS [IQR +2.87691, +4.21346]
+Trajectory_trained   | Direction alignment      : median=+0.99433 [IQR +0.98546, +0.99904]
+
+PAIRED TESTS
+forward vs reverse vs off_path: Friedman, statistic=94.36, Holm p=3.24e-21, median paired difference=nan, 95% bootstrap CI=[nan, nan], rank-biserial=nan, positive=nan/50
+forward > reverse: paired Wilcoxon, two-sided, statistic=0, Holm p=5.33e-15, median paired difference=0.00816518, 95% bootstrap CI=[0.00779434, 0.00836956], rank-biserial=1.000, positive=50.0/50
+forward > off_path: paired Wilcoxon, two-sided, statistic=0, Holm p=5.33e-15, median paired difference=0.006149, 95% bootstrap CI=[0.00599608, 0.00640408], rank-biserial=1.000, positive=50.0/50
+reverse vs off_path: paired Wilcoxon, two-sided, statistic=11, Holm p=9.77e-14, median paired difference=-0.0019282, 95% bootstrap CI=[-0.00243143, -0.00153086], rank-biserial=-0.983, positive=3.0/50
+trained-control contrast: forward vs reverse vs off_path: Friedman, statistic=87.96, Holm p=7.94e-20, median paired difference=nan, 95% bootstrap CI=[nan, nan], rank-biserial=nan, positive=nan/50
+contrast forward vs reverse: paired Wilcoxon, two-sided, statistic=0, Holm p=5.33e-15, median paired difference=0.00828312, 95% bootstrap CI=[0.00777446, 0.00854669], rank-biserial=1.000, positive=50.0/50
+contrast forward vs off_path: paired Wilcoxon, two-sided, statistic=0, Holm p=5.33e-15, median paired difference=0.00616183, 95% bootstrap CI=[0.00574546, 0.00658541], rank-biserial=1.000, positive=50.0/50
+contrast reverse vs off_path: paired Wilcoxon, two-sided, statistic=73, Holm p=7.24e-10, median paired difference=-0.00160152, 95% bootstrap CI=[-0.00236277, -0.000986243], rank-biserial=-0.885, positive=7.0/50
+Trajectory_trained - Plasticity_only: forward_change_uS: paired Wilcoxon, two-sided, statistic=0, Holm p=7.11e-15, median paired difference=0.00765824, 95% bootstrap CI=[0.00728532, 0.00820608], rank-biserial=1.000, positive=50.0/50
+Trajectory_trained - Plasticity_only: reverse_change_uS: paired Wilcoxon, two-sided, statistic=428, Holm p=0.0429, median paired difference=-0.000429162, 95% bootstrap CI=[-0.0010868, 0.000222749], rank-biserial=-0.329, positive=22.0/50
+Trajectory_trained - Plasticity_only: off_path_change_uS: paired Wilcoxon, two-sided, statistic=75, Holm p=1.77e-09, median paired difference=0.00147242, 95% bootstrap CI=[0.00100385, 0.00175402], rank-biserial=0.882, positive=44.0/50
+Trajectory_trained - Plasticity_only: direction_alignment: paired Wilcoxon, two-sided, statistic=19, Holm p=1.64e-12, median paired difference=1.04612, 95% bootstrap CI=[0.561265, 1.39684], rank-biserial=0.970, positive=47.0/50

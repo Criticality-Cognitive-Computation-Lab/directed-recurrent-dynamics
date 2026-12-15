@@ -9,7 +9,6 @@ dist/
 .mypy_cache/
 .idea/
 .vscode/
-results/
 data/
 *.log
 *.bin
@@ -31,3 +30,7 @@ data/
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+
+# Versioned compact derived results
+!results/
+!results/**

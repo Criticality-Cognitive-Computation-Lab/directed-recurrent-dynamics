@@ -1,0 +1,6 @@
+Partial-cue completion — concise result summary
+
+Across cue-on ratios, trajectory-trained networks showed the strongest cue-off sequence organization. For early-late alignment, the median value in trajectory-trained networks was 0.290, compared with -0.149 in plasticity-only networks and -0.186 in raw networks.
+The paired median improvement of trajectory-trained over plasticity-only networks was 0.457 (Holm-corrected p = 1.49e-08), and over raw networks was 0.373 (p = 2.88e-08).
+For local displacement alignment, trajectory-trained networks again exceeded both controls: median 0.150 vs 0.017 (plasticity-only) and 0.017 (raw).
+Together, these results show that training does not merely preserve activity after cue offset. It selectively organizes cue-off population sequences so that later-ranked units lie further along the learned trajectory, consistent with genuine internal completion of the missing trajectory segment.

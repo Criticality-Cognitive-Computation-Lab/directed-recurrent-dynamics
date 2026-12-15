@@ -1,0 +1,8 @@
+Biological alignment — concise result summary
+
+Macaque dMFC exhibited highly reliable peak-firing orders during both visible motion (median split-half Kendall tau = 0.908) and occlusion (0.899).
+A representative trajectory-trained SNN showed the same qualitative motif: ordered cue-on and cue-off population sequences, with median split-half tau 0.916 and 0.884, respectively.
+In macaque, the temporal scaffold was epoch-specific: a visible-derived order generalized better to visible than to occluded activity (0.734 vs -0.018), and an occluded-derived order showed the reciprocal pattern (0.760 vs -0.131).
+The SNN showed the same epoch-specific organization, especially after training: in trajectory-trained networks, cue-on orders fit cue-on activity better than cue-off activity (0.856 vs 0.044; sign-flip p = 1.53e-05), and cue-off orders fit cue-off activity better than cue-on activity (0.828 vs 0.055; p = 1.53e-05).
+Peak order in macaque was not merely a generic timing template. During occlusion, held-out decoding from peak-order ranks remained significant for velocity (dx: r = 0.947, p_perm = 0.005; dy: r = 0.911, p_perm = 0.005) and predicted target position (r = 0.939, p_perm = 0.005).
+Together, these results argue that the SNN matches the brain at the level of population organization: both systems generate a reliable temporal scaffold during sensory drive, reconfigure that scaffold when input disappears, and preserve latent trajectory information in the input-absent epoch.

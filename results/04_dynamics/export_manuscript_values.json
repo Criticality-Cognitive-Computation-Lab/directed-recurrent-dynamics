@@ -1,0 +1,2190 @@
+{
+  "analysis_dir": "${RESULTS_ROOT}/dynamics",
+  "final_metrics_rows": 150,
+  "checkpoint_seeds": [
+    999,
+    1024
+  ],
+  "records": [
+    {
+      "section": "final_group",
+      "condition": "Raw",
+      "metric": "n",
+      "value": 50
+    },
+    {
+      "section": "final_group",
+      "condition": "Raw",
+      "metric": "median",
+      "value": 0.0297573236748576
+    },
+    {
+      "section": "final_group",
+      "condition": "Raw",
+      "metric": "q25",
+      "value": 0.0245710010640322
+    },
+    {
+      "section": "final_group",
+      "condition": "Raw",
+      "metric": "q75",
+      "value": 0.033565999008715
+    },
+    {
+      "section": "final_group",
+      "condition": "Raw",
+      "metric": "median_ci_low",
+      "value": 0.0269477870315312
+    },
+    {
+      "section": "final_group",
+      "condition": "Raw",
+      "metric": "median_ci_high",
+      "value": 0.0313249938189983
+    },
+    {
+      "section": "final_group",
+      "condition": "Raw",
+      "metric": "mean",
+      "value": 0.029309838078916
+    },
+    {
+      "section": "final_group",
+      "condition": "Raw",
+      "metric": "std",
+      "value": 0.006166571881796
+    },
+    {
+      "section": "final_group",
+      "condition": "Raw",
+      "metric": "min",
+      "value": 0.0164179429411888
+    },
+    {
+      "section": "final_group",
+      "condition": "Raw",
+      "metric": "max",
+      "value": 0.0459632128477096
+    },
+    {
+      "section": "final_group",
+      "condition": "Plasticity_only",
+      "metric": "n",
+      "value": 50
+    },
+    {
+      "section": "final_group",
+      "condition": "Plasticity_only",
+      "metric": "median",
+      "value": 0.0810543112456798
+    },
+    {
+      "section": "final_group",
+      "condition": "Plasticity_only",
+      "metric": "q25",
+      "value": 0.0645658671855926
+    },
+    {
+      "section": "final_group",
+      "condition": "Plasticity_only",
+      "metric": "q75",
+      "value": 0.1062981896102427
+    },
+    {
+      "section": "final_group",
+      "condition": "Plasticity_only",
+      "metric": "median_ci_low",
+      "value": 0.0751208700239658
+    },
+    {
+      "section": "final_group",
+      "condition": "Plasticity_only",
+      "metric": "median_ci_high",
+      "value": 0.0959316492080687
+    },
+    {
+      "section": "final_group",
+      "condition": "Plasticity_only",
+      "metric": "mean",
+      "value": 0.0920026579499244
+    },
+    {
+      "section": "final_group",
+      "condition": "Plasticity_only",
+      "metric": "std",
+      "value": 0.0416169201876764
+    },
+    {
+      "section": "final_group",
+      "condition": "Plasticity_only",
+      "metric": "min",
+      "value": 0.0306548736989498
+    },
+    {
+      "section": "final_group",
+      "condition": "Plasticity_only",
+      "metric": "max",
+      "value": 0.206014022231102
+    },
+    {
+      "section": "final_group",
+      "condition": "Trajectory_trained",
+      "metric": "n",
+      "value": 50
+    },
+    {
+      "section": "final_group",
+      "condition": "Trajectory_trained",
+      "metric": "median",
+      "value": 0.1532690823078155
+    },
+    {
+      "section": "final_group",
+      "condition": "Trajectory_trained",
+      "metric": "q25",
+      "value": 0.1112009454518556
+    },
+    {
+      "section": "final_group",
+      "condition": "Trajectory_trained",
+      "metric": "q75",
+      "value": 0.2655168920755386
+    },
+    {
+      "section": "final_group",
+      "condition": "Trajectory_trained",
+      "metric": "median_ci_low",
+      "value": 0.131520889699459
+    },
+    {
+      "section": "final_group",
+      "condition": "Trajectory_trained",
+      "metric": "median_ci_high",
+      "value": 0.1818257346749305
+    },
+    {
+      "section": "final_group",
+      "condition": "Trajectory_trained",
+      "metric": "mean",
+      "value": 0.2187230625003575
+    },
+    {
+      "section": "final_group",
+      "condition": "Trajectory_trained",
+      "metric": "std",
+      "value": 0.180696363876517
+    },
+    {
+      "section": "final_group",
+      "condition": "Trajectory_trained",
+      "metric": "min",
+      "value": 0.0545014627277851
+    },
+    {
+      "section": "final_group",
+      "condition": "Trajectory_trained",
+      "metric": "max",
+      "value": 0.972808837890625
+    },
+    {
+      "section": "omnibus",
+      "test": "friedman",
+      "metric": "statistic",
+      "value": 86.56000000000006
+    },
+    {
+      "section": "omnibus",
+      "test": "friedman",
+      "metric": "pvalue",
+      "value": 1.59858164925967e-19
+    },
+    {
+      "section": "omnibus",
+      "test": "friedman",
+      "metric": "n_complete_seeds",
+      "value": 50
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Plasticity_only",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "n",
+      "value": 50
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Plasticity_only",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "statistic",
+      "value": 1200.0
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Plasticity_only",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "pvalue",
+      "value": 4.4276404764787e-10
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Plasticity_only",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "p_holm",
+      "value": 4.4276404764787e-10
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Plasticity_only",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "median_difference",
+      "value": 0.0738650523126125
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Plasticity_only",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "median_diff_ci_low",
+      "value": 0.0386010706424713
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Plasticity_only",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "median_diff_ci_high",
+      "value": 0.0925869718194008
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Plasticity_only",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "mean_difference",
+      "value": 0.1267204045504331
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Plasticity_only",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "rank_biserial",
+      "value": 0.8823529411764706
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Plasticity_only",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "n_positive",
+      "value": 42
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Plasticity_only",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "n_negative",
+      "value": 8
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Plasticity_only",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "n_zero",
+      "value": 0
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Plasticity_only",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "fraction_positive",
+      "value": 0.84
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Raw",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "n",
+      "value": 50
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Raw",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "statistic",
+      "value": 1275.0
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Raw",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "pvalue",
+      "value": 8.881784197001252e-16
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Raw",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "p_holm",
+      "value": 2.664535259100376e-15
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Raw",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "median_difference",
+      "value": 0.1268214294686913
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Raw",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "median_diff_ci_low",
+      "value": 0.1001447290182114
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Raw",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "median_diff_ci_high",
+      "value": 0.1570225935429335
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Raw",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "mean_difference",
+      "value": 0.1894132244214415
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Raw",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "rank_biserial",
+      "value": 1.0
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Raw",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "n_positive",
+      "value": 50
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Raw",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "n_negative",
+      "value": 0
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Raw",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "n_zero",
+      "value": 0
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Trajectory_trained_vs_Raw",
+      "family": "primary",
+      "alternative": "greater",
+      "metric": "fraction_positive",
+      "value": 1.0
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Plasticity_only_vs_Raw",
+      "family": "exploratory",
+      "alternative": "two-sided",
+      "metric": "n",
+      "value": 50
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Plasticity_only_vs_Raw",
+      "family": "exploratory",
+      "alternative": "two-sided",
+      "metric": "statistic",
+      "value": 0.0
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Plasticity_only_vs_Raw",
+      "family": "exploratory",
+      "alternative": "two-sided",
+      "metric": "pvalue",
+      "value": 1.7763568394002505e-15
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Plasticity_only_vs_Raw",
+      "family": "exploratory",
+      "alternative": "two-sided",
+      "metric": "p_holm",
+      "value": 3.552713678800501e-15
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Plasticity_only_vs_Raw",
+      "family": "exploratory",
+      "alternative": "two-sided",
+      "metric": "median_difference",
+      "value": 0.0539759071543812
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Plasticity_only_vs_Raw",
+      "family": "exploratory",
+      "alternative": "two-sided",
+      "metric": "median_diff_ci_low",
+      "value": 0.0454952027648686
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Plasticity_only_vs_Raw",
+      "family": "exploratory",
+      "alternative": "two-sided",
+      "metric": "median_diff_ci_high",
+      "value": 0.0692380424588918
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Plasticity_only_vs_Raw",
+      "family": "exploratory",
+      "alternative": "two-sided",
+      "metric": "mean_difference",
+      "value": 0.0626928198710084
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Plasticity_only_vs_Raw",
+      "family": "exploratory",
+      "alternative": "two-sided",
+      "metric": "rank_biserial",
+      "value": 1.0
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Plasticity_only_vs_Raw",
+      "family": "exploratory",
+      "alternative": "two-sided",
+      "metric": "n_positive",
+      "value": 50
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Plasticity_only_vs_Raw",
+      "family": "exploratory",
+      "alternative": "two-sided",
+      "metric": "n_negative",
+      "value": 0
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Plasticity_only_vs_Raw",
+      "family": "exploratory",
+      "alternative": "two-sided",
+      "metric": "n_zero",
+      "value": 0
+    },
+    {
+      "section": "pairwise",
+      "comparison": "Plasticity_only_vs_Raw",
+      "family": "exploratory",
+      "alternative": "two-sided",
+      "metric": "fraction_positive",
+      "value": 1.0
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Plasticity_only",
+      "training_round": 10,
+      "metric": "fv",
+      "value": 0.0658165216445922
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Plasticity_only",
+      "training_round": 20,
+      "metric": "fv",
+      "value": 0.0557614639401435
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Plasticity_only",
+      "training_round": 30,
+      "metric": "fv",
+      "value": 0.050621036440134
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Plasticity_only",
+      "training_round": 40,
+      "metric": "fv",
+      "value": 0.0629134550690651
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Plasticity_only",
+      "training_round": 50,
+      "metric": "fv",
+      "value": 0.0574025809764862
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Plasticity_only",
+      "training_round": 60,
+      "metric": "fv",
+      "value": 0.0510351881384849
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Plasticity_only",
+      "training_round": 70,
+      "metric": "fv",
+      "value": 0.0634568259119987
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Plasticity_only",
+      "training_round": 80,
+      "metric": "fv",
+      "value": 0.0515856109559536
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Plasticity_only",
+      "training_round": 90,
+      "metric": "fv",
+      "value": 0.0392680838704109
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Plasticity_only",
+      "training_round": 100,
+      "metric": "fv",
+      "value": 0.0595497861504554
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Plasticity_only",
+      "training_round": 110,
+      "metric": "fv",
+      "value": 0.0778793543577194
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Plasticity_only",
+      "training_round": 120,
+      "metric": "fv",
+      "value": 0.0595449022948741
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Plasticity_only",
+      "training_round": 130,
+      "metric": "fv",
+      "value": 0.0477735623717308
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Plasticity_only",
+      "training_round": 140,
+      "metric": "fv",
+      "value": 0.0638252049684524
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Plasticity_only",
+      "training_round": 150,
+      "metric": "fv",
+      "value": 0.0923785865306854
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Plasticity_only",
+      "training_round": 10,
+      "metric": "fv",
+      "value": 0.075756162405014
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Plasticity_only",
+      "training_round": 20,
+      "metric": "fv",
+      "value": 0.0493856705725193
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Plasticity_only",
+      "training_round": 30,
+      "metric": "fv",
+      "value": 0.1066798120737075
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Plasticity_only",
+      "training_round": 40,
+      "metric": "fv",
+      "value": 0.0773891732096672
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Plasticity_only",
+      "training_round": 50,
+      "metric": "fv",
+      "value": 0.0733419507741928
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Plasticity_only",
+      "training_round": 60,
+      "metric": "fv",
+      "value": 0.0474603250622749
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Plasticity_only",
+      "training_round": 70,
+      "metric": "fv",
+      "value": 0.0706199929118156
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Plasticity_only",
+      "training_round": 80,
+      "metric": "fv",
+      "value": 0.0919587984681129
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Plasticity_only",
+      "training_round": 90,
+      "metric": "fv",
+      "value": 0.0675397813320159
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Plasticity_only",
+      "training_round": 100,
+      "metric": "fv",
+      "value": 0.088425874710083
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Plasticity_only",
+      "training_round": 110,
+      "metric": "fv",
+      "value": 0.0680643692612648
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Plasticity_only",
+      "training_round": 120,
+      "metric": "fv",
+      "value": 0.0778579637408256
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Plasticity_only",
+      "training_round": 130,
+      "metric": "fv",
+      "value": 0.1127869337797164
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Plasticity_only",
+      "training_round": 140,
+      "metric": "fv",
+      "value": 0.0979419350624084
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Plasticity_only",
+      "training_round": 150,
+      "metric": "fv",
+      "value": 0.0742042437195777
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Trajectory_trained",
+      "training_round": 10,
+      "metric": "fv",
+      "value": 0.1209264248609542
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Trajectory_trained",
+      "training_round": 20,
+      "metric": "fv",
+      "value": 0.1500066965818405
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Trajectory_trained",
+      "training_round": 30,
+      "metric": "fv",
+      "value": 0.3067726790904999
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Trajectory_trained",
+      "training_round": 40,
+      "metric": "fv",
+      "value": 0.1176933124661445
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Trajectory_trained",
+      "training_round": 50,
+      "metric": "fv",
+      "value": 0.1943671554327011
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Trajectory_trained",
+      "training_round": 60,
+      "metric": "fv",
+      "value": 0.6049684882164001
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Trajectory_trained",
+      "training_round": 70,
+      "metric": "fv",
+      "value": 0.1767653524875641
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Trajectory_trained",
+      "training_round": 80,
+      "metric": "fv",
+      "value": 0.1465089172124862
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Trajectory_trained",
+      "training_round": 90,
+      "metric": "fv",
+      "value": 0.6670703291893005
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Trajectory_trained",
+      "training_round": 100,
+      "metric": "fv",
+      "value": 0.8952232599258423
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Trajectory_trained",
+      "training_round": 110,
+      "metric": "fv",
+      "value": 0.2486353516578674
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Trajectory_trained",
+      "training_round": 120,
+      "metric": "fv",
+      "value": 0.7901687622070312
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Trajectory_trained",
+      "training_round": 130,
+      "metric": "fv",
+      "value": 0.8438878655433655
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Trajectory_trained",
+      "training_round": 140,
+      "metric": "fv",
+      "value": 0.2094085067510604
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 999,
+      "condition": "Trajectory_trained",
+      "training_round": 150,
+      "metric": "fv",
+      "value": 0.6037890911102295
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Trajectory_trained",
+      "training_round": 10,
+      "metric": "fv",
+      "value": 0.2168815582990646
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Trajectory_trained",
+      "training_round": 20,
+      "metric": "fv",
+      "value": 0.7543718218803406
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Trajectory_trained",
+      "training_round": 30,
+      "metric": "fv",
+      "value": 0.1741674244403839
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Trajectory_trained",
+      "training_round": 40,
+      "metric": "fv",
+      "value": 0.2937910556793213
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Trajectory_trained",
+      "training_round": 50,
+      "metric": "fv",
+      "value": 0.3346348106861114
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Trajectory_trained",
+      "training_round": 60,
+      "metric": "fv",
+      "value": 0.1646148562431335
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Trajectory_trained",
+      "training_round": 70,
+      "metric": "fv",
+      "value": 0.3784138560295105
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Trajectory_trained",
+      "training_round": 80,
+      "metric": "fv",
+      "value": 0.1653926968574524
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Trajectory_trained",
+      "training_round": 90,
+      "metric": "fv",
+      "value": 0.1799134016036987
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Trajectory_trained",
+      "training_round": 100,
+      "metric": "fv",
+      "value": 0.3088909089565277
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Trajectory_trained",
+      "training_round": 110,
+      "metric": "fv",
+      "value": 0.4381187558174133
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Trajectory_trained",
+      "training_round": 120,
+      "metric": "fv",
+      "value": 0.4825497269630432
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Trajectory_trained",
+      "training_round": 130,
+      "metric": "fv",
+      "value": 0.2537014186382293
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Trajectory_trained",
+      "training_round": 140,
+      "metric": "fv",
+      "value": 0.717839777469635
+    },
+    {
+      "section": "checkpoint_seed_curve",
+      "seed": 1024,
+      "condition": "Trajectory_trained",
+      "training_round": 150,
+      "metric": "fv",
+      "value": 0.327786386013031
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 10,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 10,
+      "metric": "fv_mean",
+      "value": 0.0707863420248031
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 10,
+      "metric": "fv_min",
+      "value": 0.0658165216445922
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 10,
+      "metric": "fv_max",
+      "value": 0.075756162405014
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 10,
+      "metric": "fv_std",
+      "value": 0.0070283873842524
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 20,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 20,
+      "metric": "fv_mean",
+      "value": 0.0525735672563314
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 20,
+      "metric": "fv_min",
+      "value": 0.0493856705725193
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 20,
+      "metric": "fv_max",
+      "value": 0.0557614639401435
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 20,
+      "metric": "fv_std",
+      "value": 0.0045083667256912
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 30,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 30,
+      "metric": "fv_mean",
+      "value": 0.0786504242569207
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 30,
+      "metric": "fv_min",
+      "value": 0.050621036440134
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 30,
+      "metric": "fv_max",
+      "value": 0.1066798120737075
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 30,
+      "metric": "fv_std",
+      "value": 0.039639540395515
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 40,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 40,
+      "metric": "fv_mean",
+      "value": 0.0701513141393661
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 40,
+      "metric": "fv_min",
+      "value": 0.0629134550690651
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 40,
+      "metric": "fv_max",
+      "value": 0.0773891732096672
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 40,
+      "metric": "fv_std",
+      "value": 0.0102358784597648
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 50,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 50,
+      "metric": "fv_mean",
+      "value": 0.0653722658753395
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 50,
+      "metric": "fv_min",
+      "value": 0.0574025809764862
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 50,
+      "metric": "fv_max",
+      "value": 0.0733419507741928
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 50,
+      "metric": "fv_std",
+      "value": 0.0112708364717983
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 60,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 60,
+      "metric": "fv_mean",
+      "value": 0.0492477566003799
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 60,
+      "metric": "fv_min",
+      "value": 0.0474603250622749
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 60,
+      "metric": "fv_max",
+      "value": 0.0510351881384849
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 60,
+      "metric": "fv_std",
+      "value": 0.0025278099230014
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 70,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 70,
+      "metric": "fv_mean",
+      "value": 0.0670384094119071
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 70,
+      "metric": "fv_min",
+      "value": 0.0634568259119987
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 70,
+      "metric": "fv_max",
+      "value": 0.0706199929118156
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 70,
+      "metric": "fv_std",
+      "value": 0.0050651239603422
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 80,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 80,
+      "metric": "fv_mean",
+      "value": 0.0717722047120332
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 80,
+      "metric": "fv_min",
+      "value": 0.0515856109559536
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 80,
+      "metric": "fv_max",
+      "value": 0.0919587984681129
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 80,
+      "metric": "fv_std",
+      "value": 0.0285481546679638
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 90,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 90,
+      "metric": "fv_mean",
+      "value": 0.0534039326012134
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 90,
+      "metric": "fv_min",
+      "value": 0.0392680838704109
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 90,
+      "metric": "fv_max",
+      "value": 0.0675397813320159
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 90,
+      "metric": "fv_std",
+      "value": 0.0199911089907553
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 100,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 100,
+      "metric": "fv_mean",
+      "value": 0.0739878304302692
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 100,
+      "metric": "fv_min",
+      "value": 0.0595497861504554
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 100,
+      "metric": "fv_max",
+      "value": 0.088425874710083
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 100,
+      "metric": "fv_std",
+      "value": 0.0204184780346559
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 110,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 110,
+      "metric": "fv_mean",
+      "value": 0.0729718618094921
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 110,
+      "metric": "fv_min",
+      "value": 0.0680643692612648
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 110,
+      "metric": "fv_max",
+      "value": 0.0778793543577194
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 110,
+      "metric": "fv_std",
+      "value": 0.0069402425189479
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 120,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 120,
+      "metric": "fv_mean",
+      "value": 0.0687014330178498
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 120,
+      "metric": "fv_min",
+      "value": 0.0595449022948741
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 120,
+      "metric": "fv_max",
+      "value": 0.0778579637408256
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 120,
+      "metric": "fv_std",
+      "value": 0.0129492899327182
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 130,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 130,
+      "metric": "fv_mean",
+      "value": 0.0802802480757235
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 130,
+      "metric": "fv_min",
+      "value": 0.0477735623717308
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 130,
+      "metric": "fv_max",
+      "value": 0.1127869337797164
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 130,
+      "metric": "fv_std",
+      "value": 0.0459713957903862
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 140,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 140,
+      "metric": "fv_mean",
+      "value": 0.0808835700154304
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 140,
+      "metric": "fv_min",
+      "value": 0.0638252049684524
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 140,
+      "metric": "fv_max",
+      "value": 0.0979419350624084
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 140,
+      "metric": "fv_std",
+      "value": 0.0241241712013474
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 150,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 150,
+      "metric": "fv_mean",
+      "value": 0.0832914151251315
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 150,
+      "metric": "fv_min",
+      "value": 0.0742042437195777
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 150,
+      "metric": "fv_max",
+      "value": 0.0923785865306854
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Plasticity_only",
+      "training_round": 150,
+      "metric": "fv_std",
+      "value": 0.0128512010453432
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 10,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 10,
+      "metric": "fv_mean",
+      "value": 0.1689039915800094
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 10,
+      "metric": "fv_min",
+      "value": 0.1209264248609542
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 10,
+      "metric": "fv_max",
+      "value": 0.2168815582990646
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 10,
+      "metric": "fv_std",
+      "value": 0.0678505255437479
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 20,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 20,
+      "metric": "fv_mean",
+      "value": 0.4521892592310905
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 20,
+      "metric": "fv_min",
+      "value": 0.1500066965818405
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 20,
+      "metric": "fv_max",
+      "value": 0.7543718218803406
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 20,
+      "metric": "fv_std",
+      "value": 0.4273506784112268
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 30,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 30,
+      "metric": "fv_mean",
+      "value": 0.2404700517654419
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 30,
+      "metric": "fv_min",
+      "value": 0.1741674244403839
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 30,
+      "metric": "fv_max",
+      "value": 0.3067726790904999
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 30,
+      "metric": "fv_std",
+      "value": 0.0937660747840659
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 40,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 40,
+      "metric": "fv_mean",
+      "value": 0.2057421840727329
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 40,
+      "metric": "fv_min",
+      "value": 0.1176933124661445
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 40,
+      "metric": "fv_max",
+      "value": 0.2937910556793213
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 40,
+      "metric": "fv_std",
+      "value": 0.1245199083776846
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 50,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 50,
+      "metric": "fv_mean",
+      "value": 0.2645009830594063
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 50,
+      "metric": "fv_min",
+      "value": 0.1943671554327011
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 50,
+      "metric": "fv_max",
+      "value": 0.3346348106861114
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 50,
+      "metric": "fv_std",
+      "value": 0.0991842102108232
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 60,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 60,
+      "metric": "fv_mean",
+      "value": 0.3847916722297668
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 60,
+      "metric": "fv_min",
+      "value": 0.1646148562431335
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 60,
+      "metric": "fv_max",
+      "value": 0.6049684882164001
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 60,
+      "metric": "fv_std",
+      "value": 0.3113770392884222
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 70,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 70,
+      "metric": "fv_mean",
+      "value": 0.2775896042585373
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 70,
+      "metric": "fv_min",
+      "value": 0.1767653524875641
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 70,
+      "metric": "fv_max",
+      "value": 0.3784138560295105
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 70,
+      "metric": "fv_std",
+      "value": 0.1425870242706298
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 80,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 80,
+      "metric": "fv_mean",
+      "value": 0.1559508070349693
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 80,
+      "metric": "fv_min",
+      "value": 0.1465089172124862
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 80,
+      "metric": "fv_max",
+      "value": 0.1653926968574524
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 80,
+      "metric": "fv_std",
+      "value": 0.013352848641388
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 90,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 90,
+      "metric": "fv_mean",
+      "value": 0.4234918653964996
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 90,
+      "metric": "fv_min",
+      "value": 0.1799134016036987
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 90,
+      "metric": "fv_max",
+      "value": 0.6670703291893005
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 90,
+      "metric": "fv_std",
+      "value": 0.3444719669977829
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 100,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 100,
+      "metric": "fv_mean",
+      "value": 0.602057084441185
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 100,
+      "metric": "fv_min",
+      "value": 0.3088909089565277
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 100,
+      "metric": "fv_max",
+      "value": 0.8952232599258423
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 100,
+      "metric": "fv_std",
+      "value": 0.4145995813994531
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 110,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 110,
+      "metric": "fv_mean",
+      "value": 0.3433770537376403
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 110,
+      "metric": "fv_min",
+      "value": 0.2486353516578674
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 110,
+      "metric": "fv_max",
+      "value": 0.4381187558174133
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 110,
+      "metric": "fv_std",
+      "value": 0.1339850000035261
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 120,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 120,
+      "metric": "fv_mean",
+      "value": 0.6363592445850372
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 120,
+      "metric": "fv_min",
+      "value": 0.4825497269630432
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 120,
+      "metric": "fv_max",
+      "value": 0.7901687622070312
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 120,
+      "metric": "fv_std",
+      "value": 0.2175195058430875
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 130,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 130,
+      "metric": "fv_mean",
+      "value": 0.5487946420907974
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 130,
+      "metric": "fv_min",
+      "value": 0.2537014186382293
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 130,
+      "metric": "fv_max",
+      "value": 0.8438878655433655
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 130,
+      "metric": "fv_std",
+      "value": 0.417324838771016
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 140,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 140,
+      "metric": "fv_mean",
+      "value": 0.4636241421103477
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 140,
+      "metric": "fv_min",
+      "value": 0.2094085067510604
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 140,
+      "metric": "fv_max",
+      "value": 0.717839777469635
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 140,
+      "metric": "fv_std",
+      "value": 0.3595151992923974
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 150,
+      "metric": "n_seeds",
+      "value": 2
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 150,
+      "metric": "fv_mean",
+      "value": 0.4657877385616302
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 150,
+      "metric": "fv_min",
+      "value": 0.327786386013031
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 150,
+      "metric": "fv_max",
+      "value": 0.6037890911102295
+    },
+    {
+      "section": "checkpoint_summary",
+      "condition": "Trajectory_trained",
+      "training_round": 150,
+      "metric": "fv_std",
+      "value": 0.1951633844000599
+    },
+    {
+      "section": "checkpoint_change",
+      "seed": 999,
+      "condition": "Plasticity_only",
+      "metric": "first_round",
+      "value": 10
+    },
+    {
+      "section": "checkpoint_change",
+      "seed": 999,
+      "condition": "Plasticity_only",
+      "metric": "first_fv",
+      "value": 0.0658165216445922
+    },
+    {
+      "section": "checkpoint_change",
+      "seed": 999,
+      "condition": "Plasticity_only",
+      "metric": "final_round",
+      "value": 150
+    },
+    {
+      "section": "checkpoint_change",
+      "seed": 999,
+      "condition": "Plasticity_only",
+      "metric": "final_fv",
+      "value": 0.0923785865306854
+    },
+    {
+      "section": "checkpoint_change",
+      "seed": 999,
+      "condition": "Plasticity_only",
+      "metric": "final_minus_first",
+      "value": 0.026562064886093195
+    },
+    {
+      "section": "checkpoint_change",
+      "seed": 999,
+      "condition": "Trajectory_trained",
+      "metric": "first_round",
+      "value": 10
+    },
+    {
+      "section": "checkpoint_change",
+      "seed": 999,
+      "condition": "Trajectory_trained",
+      "metric": "first_fv",
+      "value": 0.1209264248609542
+    },
+    {
+      "section": "checkpoint_change",
+      "seed": 999,
+      "condition": "Trajectory_trained",
+      "metric": "final_round",
+      "value": 150
+    },
+    {
+      "section": "checkpoint_change",
+      "seed": 999,
+      "condition": "Trajectory_trained",
+      "metric": "final_fv",
+      "value": 0.6037890911102295
+    },
+    {
+      "section": "checkpoint_change",
+      "seed": 999,
+      "condition": "Trajectory_trained",
+      "metric": "final_minus_first",
+      "value": 0.4828626662492753
+    },
+    {
+      "section": "checkpoint_change",
+      "seed": 1024,
+      "condition": "Plasticity_only",
+      "metric": "first_round",
+      "value": 10
+    },
+    {
+      "section": "checkpoint_change",
+      "seed": 1024,
+      "condition": "Plasticity_only",
+      "metric": "first_fv",
+      "value": 0.075756162405014
+    },
+    {
+      "section": "checkpoint_change",
+      "seed": 1024,
+      "condition": "Plasticity_only",
+      "metric": "final_round",
+      "value": 150
+    },
+    {
+      "section": "checkpoint_change",
+      "seed": 1024,
+      "condition": "Plasticity_only",
+      "metric": "final_fv",
+      "value": 0.0742042437195777
+    },
+    {
+      "section": "checkpoint_change",
+      "seed": 1024,
+      "condition": "Plasticity_only",
+      "metric": "final_minus_first",
+      "value": -0.0015519186854362904
+    },
+    {
+      "section": "checkpoint_change",
+      "seed": 1024,
+      "condition": "Trajectory_trained",
+      "metric": "first_round",
+      "value": 10
+    },
+    {
+      "section": "checkpoint_change",
+      "seed": 1024,
+      "condition": "Trajectory_trained",
+      "metric": "first_fv",
+      "value": 0.2168815582990646
+    },
+    {
+      "section": "checkpoint_change",
+      "seed": 1024,
+      "condition": "Trajectory_trained",
+      "metric": "final_round",
+      "value": 150
+    },
+    {
+      "section": "checkpoint_change",
+      "seed": 1024,
+      "condition": "Trajectory_trained",
+      "metric": "final_fv",
+      "value": 0.327786386013031
+    },
+    {
+      "section": "checkpoint_change",
+      "seed": 1024,
+      "condition": "Trajectory_trained",
+      "metric": "final_minus_first",
+      "value": 0.1109048277139664
+    }
+  ]
+}

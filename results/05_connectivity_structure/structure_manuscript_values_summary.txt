@@ -1,0 +1,6 @@
+Structural connectivity — concise result summary
+
+Trajectory training produced a selective forward recurrent-weight increase: median forward change = 9.8866 nS, compared with 1.7207 nS in the reverse direction and 3.6911 nS for distance-matched off-path controls.
+The training-specific forward contrast exceeded both reverse and off-path contrasts (Holm p = 5.33e-15 and 5.33e-15, respectively).
+The net positive recurrent-weight change was strongly aligned with the trained trajectory: median alignment = 0.994 after trajectory training versus -0.046 after plasticity-only exposure (paired Holm p = 1.64e-12).
+Together, the matrices and paired controls show that training does not cause a nonspecific global increase in connectivity. It reorganizes recurrent weights into a directionally selective pathway linking successive trajectory populations.

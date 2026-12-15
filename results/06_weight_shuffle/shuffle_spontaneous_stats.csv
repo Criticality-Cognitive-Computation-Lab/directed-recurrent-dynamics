@@ -1,0 +1,4 @@
+metric,n,condition_a,condition_b,median_a_minus_b,ci_low,ci_high,p_signflip_greater
+fv,50,Trajectory_trained,Trajectory_shuffled,0.11236668564379215,0.09505302645266056,0.1413624193519354,9.99990000099999e-06
+ordered_event_rate_hz,50,Trajectory_trained,Trajectory_shuffled,8.333333333333332,5.681818181818182,12.121212121212121,9.99990000099999e-06
+ordered_event_fraction,50,Trajectory_trained,Trajectory_shuffled,0.3822408963585434,0.22619047619047616,0.4591824841824842,9.99990000099999e-06

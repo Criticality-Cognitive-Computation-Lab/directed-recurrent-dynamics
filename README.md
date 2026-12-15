@@ -10,10 +10,7 @@ uses the existing MIT license for the software.
 ## What is included
 
 All simulation, analysis, statistics, and figure-generation source code is
-included. Large generated simulation artifacts (spike trains, checkpoints, and
-weight dumps) are intentionally not versioned because a full run produces
-terabytes of output. They are reproducible from the source code and documented
-commands below.
+included. Compact derived results used by the paper are included in `results/`, including per-seed tables, summary statistics, and plotting arrays. Large generated simulation artifacts (spike trains, checkpoints, and weight dumps) are not included because a full run produces terabytes of output; the source code and documented commands can regenerate them.
 
 The MentalPong recordings are third-party data and are not redistributed here.
 The original authors provide the data and their analysis code at:
@@ -36,6 +33,7 @@ Download and extract the Zenodo archive outside this repository, then set
 | [`analysis/`](analysis/) | Data preparation and analysis workflows grouped by experiment. Each workflow keeps its associated plotting scripts next to the code that generates their inputs. |
 | [`figures/`](figures/) | Manuscript figure index and scripts for graphical-summary and page-ready figure formatting. |
 | [`supplementary/`](supplementary/) | Technical supplementary PDF, LaTeX source, and figure assets. |
+| [`results/`](results/) | Compact derived outputs used to report the paper results and regenerate analyses/plots. |
 
 ## Installation
 
@@ -75,8 +73,7 @@ runtime used CUDA 11.8.
 
 ## Data and output locations
 
-Shell pipelines resolve the repository root automatically. By default, generated
-artifacts are written below `results/`, which is ignored by Git.
+Shell pipelines resolve the repository root automatically. By default, newly generated artifacts are written below `results/`. Compact derived results already used in the paper are versioned there; large raw outputs are ignored by Git.
 
 Override locations without editing source code:
 
@@ -132,8 +129,8 @@ terabytes.
 - Final model parameters are listed in the paper supplement and simulator
   defaults.
 - The supplementary PDF contains the reported parameter values and additional analyses.
-- Large generated outputs are not required as source inputs: they are produced
-  by the included simulator.
+- Compact paper-derived outputs are included under `results/`; large raw outputs are produced
+  by the included simulator and are not distributed.
 - No private filesystem paths are required or embedded in the source tree.
 
 ## Supplement and camera-ready figure formatting

@@ -1,0 +1,47 @@
+section,metric,value,label,n,intact_median,silenced_median,median_a_minus_b,ci_low,ci_high,p_signflip_greater,fraction_a_greater_b
+sample,requested_network_seeds,50.0,,,,,,,,,
+sample,included_network_seeds,40.0,,,,,,,,,
+sample,excluded_network_seeds,10.0,,,,,,,,,
+sample,formal_qc_pass_fraction,0.8,,,,,,,,,
+rate_qc,cue_on_e_rate_intact_median_hz,9.261135802469136,,,,,,,,,
+rate_qc,cue_on_e_rate_silenced_median_hz,9.261155555555556,,,,,,,,,
+rate_qc,cue_on_e_rate_median_silenced_over_intact,1.0,,,,,,,,,
+rate_qc,cue_on_e_rate_median_absolute_relative_error,0.0,,,,,,,,,
+rate_qc,cue_on_e_rate_p05_ratio,0.999930744750624,,,,,,,,,
+rate_qc,cue_on_e_rate_p95_ratio,1.0000055910381005,,,,,,,,,
+rate_qc,cue_on_e_rate_fraction_within_10pct,1.0,,,,,,,,,
+rate_qc,cue_on_e_rate_fraction_within_15pct,1.0,,,,,,,,,
+rate_qc,cue_on_i_rate_intact_median_hz,9.059792592592592,,,,,,,,,
+rate_qc,cue_on_i_rate_silenced_median_hz,9.059792592592592,,,,,,,,,
+rate_qc,cue_on_i_rate_median_silenced_over_intact,1.0,,,,,,,,,
+rate_qc,cue_on_i_rate_median_absolute_relative_error,0.0,,,,,,,,,
+rate_qc,cue_on_i_rate_p05_ratio,0.9999274731650711,,,,,,,,,
+rate_qc,cue_on_i_rate_p95_ratio,1.0000141389266624,,,,,,,,,
+rate_qc,cue_on_i_rate_fraction_within_10pct,1.0,,,,,,,,,
+rate_qc,cue_on_i_rate_fraction_within_15pct,1.0,,,,,,,,,
+rate_qc,cue_off_e_rate_intact_median_hz,9.18305641025641,,,,,,,,,
+rate_qc,cue_off_e_rate_silenced_median_hz,8.56285811965812,,,,,,,,,
+rate_qc,cue_off_e_rate_median_silenced_over_intact,0.9349712229158894,,,,,,,,,
+rate_qc,cue_off_e_rate_median_absolute_relative_error,0.06665218359414021,,,,,,,,,
+rate_qc,cue_off_e_rate_p05_ratio,0.8618225428652969,,,,,,,,,
+rate_qc,cue_off_e_rate_p95_ratio,1.0578922674496056,,,,,,,,,
+rate_qc,cue_off_e_rate_fraction_within_10pct,0.75,,,,,,,,,
+rate_qc,cue_off_e_rate_fraction_within_15pct,1.0,,,,,,,,,
+rate_qc,cue_off_i_rate_intact_median_hz,8.936,,,,,,,,,
+rate_qc,cue_off_i_rate_silenced_median_hz,9.618748717948717,,,,,,,,,
+rate_qc,cue_off_i_rate_median_silenced_over_intact,1.049897563229742,,,,,,,,,
+rate_qc,cue_off_i_rate_median_absolute_relative_error,0.056764051304992846,,,,,,,,,
+rate_qc,cue_off_i_rate_p05_ratio,0.9641908322499192,,,,,,,,,
+rate_qc,cue_off_i_rate_p95_ratio,1.1153148230356338,,,,,,,,,
+rate_qc,cue_off_i_rate_fraction_within_10pct,0.8,,,,,,,,,
+rate_qc,cue_off_i_rate_fraction_within_15pct,1.0,,,,,,,,,
+rate_qc,cue_on_jaccard_median,1.0,,,,,,,,,
+rate_qc,cue_on_exact_identity_fraction,1.0,,,,,,,,,
+effect,cue_on_path_activity,,Cue-on path activity,40.0,3.317927122116089,3.306893229484558,0.0,0.0,0.0,0.3747281263593682,0.05
+effect,cue_on_trajectory_selectivity,,Cue-on trajectory selectivity,40.0,0.9377911686897278,0.9310390055179596,0.0,0.0,0.0,0.4989725051374743,0.025
+effect,cue_off_path_minus_offpath,,Cue-off path minus off-path activity,40.0,0.9919783771038055,0.419034868478775,0.5139333959668875,0.1677707135677337,0.7750445604324341,4.999975000125e-06,0.775
+effect,cue_off_trajectory_selectivity,,Cue-off trajectory selectivity,40.0,0.6032751798629761,0.17625267803668976,0.3735866844654083,0.2385676428675651,0.4420338571071625,4.999975000125e-06,0.775
+effect,cue_off_late_trajectory_selectivity,,Late cue-off trajectory selectivity,40.0,0.6904823482036591,0.35391686856746674,0.2872480452060699,0.1234530955553054,0.4273224361240864,0.0390898045509772,0.7
+effect,cue_off_positive_path_fraction,,Positive hidden-path fraction,40.0,0.858974358974359,0.5769230769230769,0.2051282051282051,0.1666666666666666,0.282051282051282,4.999975000125e-06,0.825
+effect,cue_off_position_tracking_tau,,Cue-off position-tracking Kendall tau,40.0,0.3508771929824561,0.04899028583239105,0.3074005179268337,0.1946967210125104,0.4129554655870445,4.999975000125e-06,0.85
+effect,cue_off_forward_minus_reverse,,Cue-off forward-minus-reverse evidence,40.0,0.43420587480068207,-0.010835119814146251,0.4239494176581502,0.1617076061666011,0.6551727075129747,1.4999925000375e-05,0.825

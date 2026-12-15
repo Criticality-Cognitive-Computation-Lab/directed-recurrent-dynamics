@@ -1,0 +1,61 @@
+{
+  "conditions": [
+    "Raw",
+    "Plasticity_only",
+    "Trajectory_trained"
+  ],
+  "order_estimation_rule": "Never combine neuronal orders across training seeds. Each fixed training_seed x condition x prefix group is analyzed across its 20 replay initializations.",
+  "prefixes": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "replay_seeds": [
+    10000,
+    10001,
+    10002,
+    10003,
+    10004,
+    10005,
+    10006,
+    10007,
+    10008,
+    10009,
+    10010,
+    10011,
+    10012,
+    10013,
+    10014,
+    10015,
+    10016,
+    10017,
+    10018,
+    10019
+  ],
+  "results_root": "${RESULTS_ROOT}",
+  "rounds_per_replay": 20,
+  "statistical_unit": "training_seed after averaging the four prefixes",
+  "training_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ]
+}

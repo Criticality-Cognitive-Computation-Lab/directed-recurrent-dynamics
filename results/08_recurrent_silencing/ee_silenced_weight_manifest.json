@@ -1,0 +1,402 @@
+[
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed0/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed0/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed0/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 0
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed1/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed1/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed1/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 1
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed2/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed2/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed2/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 2
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed3/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed3/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed3/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 3
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed4/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed4/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed4/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 4
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed5/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed5/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed5/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 5
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed6/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed6/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed6/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 6
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed7/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed7/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed7/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 7
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed8/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed8/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed8/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 8
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed9/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed9/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed9/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 9
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed10/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed10/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed10/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 10
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed11/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed11/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed11/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 11
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed12/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed12/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed12/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 12
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed13/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed13/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed13/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 13
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed14/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed14/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed14/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 14
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed15/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed15/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed15/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 15
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed16/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed16/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed16/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 16
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed17/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed17/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed17/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 17
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed18/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed18/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed18/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 18
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed19/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed19/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed19/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 19
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed20/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed20/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed20/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 20
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed21/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed21/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed21/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 21
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed22/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed22/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed22/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 22
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed23/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed23/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed23/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 23
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed24/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed24/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed24/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 24
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed25/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed25/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed25/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 25
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed26/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed26/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed26/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 26
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed27/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed27/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed27/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 27
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed28/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed28/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed28/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 28
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed29/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed29/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed29/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 29
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed30/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed30/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed30/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 30
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed31/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed31/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed31/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 31
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed32/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed32/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed32/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 32
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed33/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed33/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed33/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 33
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed34/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed34/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed34/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 34
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed35/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed35/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed35/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 35
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed36/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed36/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed36/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 36
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed37/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed37/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed37/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 37
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed38/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed38/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed38/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 38
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed39/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed39/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed39/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 39
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed40/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed40/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed40/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 40
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed41/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed41/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed41/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 41
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed42/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed42/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed42/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 42
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed43/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed43/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed43/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 43
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed44/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed44/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed44/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 44
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed45/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed45/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed45/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 45
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed46/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed46/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed46/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 46
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed47/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed47/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed47/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 47
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed48/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed48/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed48/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 48
+  },
+  {
+    "definition": "All E->E recurrent weights are zero; E->I and all inhibitory-presynaptic weights are unchanged.",
+    "path": "${RESULTS_ROOT}/Seed49/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "silenced_weights": "${RESULTS_ROOT}/Seed49/Trajectory_trained_EE_silenced/Weights_final.bin",
+    "source_weights": "${RESULTS_ROOT}/Seed49/Trajectory_trained/Weights_final.bin",
+    "status": "exists",
+    "training_seed": 49
+  }
+]
