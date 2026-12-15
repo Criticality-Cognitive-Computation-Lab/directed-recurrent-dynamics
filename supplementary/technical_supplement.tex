@@ -1,0 +1,1735 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.65in]{geometry}
+\usepackage[hyphens]{url}
+\usepackage{graphicx}
+\urlstyle{rm}
+\def\UrlFont{\rm}
+\usepackage{natbib}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{placeins}
+
+\frenchspacing
+\setcounter{secnumdepth}{0}
+
+\title{
+Supplementary Material\\
+Experience Writes Directed Recurrent Dynamics for Predictive Sequence Completion
+}
+
+\author{Qianhua Zhu, Guozhang Chen}
+\date{}
+
+\begin{document}
+\maketitle
+
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\section{Network Model and Simulation Details}
+\label{sec:supp_network}
+
+\subsection{Spatially Extended Recurrent Spiking Network}
+\label{sec:supp_architecture}
+
+All simulations used a spatially extended recurrent spiking neural network arranged on a two-dimensional \(L\times L\) square lattice, with \(L=250\). The network therefore contained
+\begin{equation}
+N=L^2=62{,}500
+\end{equation}
+neurons. Each neuron \(i\) was assigned an integer lattice coordinate $\mathbf{x}_i=(x_i,y_i), x_i,y_i\in\{0,\ldots,L-1\}$.
+
+Periodic boundary conditions were imposed along both spatial dimensions, so that the network formed a two-dimensional torus. For two neurons \(i\) and \(j\), the shortest axis-wise distances were
+\begin{equation}
+\delta_x(i,j)
+=
+\min\left(
+|x_i-x_j|,
+L-|x_i-x_j|
+\right),
+\end{equation}
+
+and
+\begin{equation}
+\delta_y(i,j)
+=
+\min\left(
+|y_i-y_j|,
+L-|y_i-y_j|
+\right).
+\end{equation}
+
+Their toroidal Euclidean distance was then
+\begin{equation}
+d_{ij}
+=
+\sqrt{
+\delta_x(i,j)^2+\delta_y(i,j)^2
+}.
+\label{eq:supp_toroidal_distance}
+\end{equation}
+
+Excitatory and inhibitory neurons were interleaved regularly across the lattice. A neuron was inhibitory when both its row and column indices were odd:
+\begin{equation}
+\lambda_i
+=
+\begin{cases}
+\mathrm{I},
+&
+x_i\bmod 2=1
+\ \text{and}\
+y_i\bmod 2=1,
+\\
+\mathrm{E},
+&
+\text{otherwise}.
+\end{cases}
+\label{eq:supp_cell_type}
+\end{equation}
+
+This construction yielded \(15{,}625\) inhibitory neurons and \(46{,}875\) excitatory neurons, corresponding to an inhibitory fraction of \(25\%\) and an E:I ratio of \(3{:}1\). Excitatory and inhibitory neurons shared the same intrinsic membrane parameters and differed only in the type and spatial profile of their outgoing synapses.
+
+\subsection{Distance-Dependent Recurrent Connectivity}
+\label{sec:supp_connectivity}
+
+Connections were directed and determined by the identity of the presynaptic neuron. A directed connection from presynaptic neuron \(j\) to postsynaptic neuron \(i\) existed when
+\begin{equation}
+0<d_{ij}\leq D_{\lambda_j},
+\label{eq:supp_connection_rule}
+\end{equation}
+where \(D_{\mathrm{E}}\) and \(D_{\mathrm{I}}\) denote the excitatory and inhibitory coupling ranges. Autapses were excluded. Because periodic boundary conditions eliminated edge effects and \(D_{\mathrm{E}}=D_{\mathrm{I}}=45\), every neuron had the same number of outgoing recurrent connections, namely 6,360.
+
+The initial recurrent conductance from neuron \(j\) to neuron \(i\) was
+\begin{equation}
+W_{j\rightarrow i}^{(0)}
+=
+\begin{cases}
+W_{\mathrm{E}}
+\exp\left(
+-\dfrac{d_{ij}^{2}}{\Sigma_{\mathrm{E}}}
+\right),
+&
+\lambda_j=\mathrm{E},
+0<d_{ij}\leq D_{\mathrm{E}},
+\\[8pt]
+W_{\mathrm{I}},
+&
+\lambda_j=\mathrm{I},
+0<d_{ij}\leq D_{\mathrm{I}},
+\\[4pt]
+0,
+&
+\text{otherwise}.
+\end{cases}
+\label{eq:supp_initial_connectivity}
+\end{equation}
+
+Thus, excitatory outgoing connections decayed with distance, whereas inhibitory outgoing connections were spatially uniform within their coupling range. In the implementation, the inhibitory spatial scale was set to \(\Sigma_{\mathrm{I}}=9\times10^{9}\), which triggered the uniform-weight limit exactly. Both excitatory and inhibitory weights were stored as positive conductance magnitudes; their opposite effects on membrane potential arose from their different reversal potentials.
+
+The recurrent network was deterministic given the model parameters. Random seeds controlled the initial membrane-potential configuration and the subsequent stochastic background input, rather than the existence or initial strength of recurrent connections.
+
+\subsection{Exponential Leaky Integrate-and-Fire Dynamics}
+\label{sec:supp_elif}
+
+Each neuron followed exponential leaky integrate-and-fire dynamics. Outside its refractory period, the membrane potential \(V_i(t)\) obeyed
+\begin{align}
+C_m\frac{dV_i}{dt}
+={}&
+-g_{\mathrm{L}}\left(V_i-V_{\mathrm{L}}\right)
++
+g_{\mathrm{L}}\Delta_T
+\exp\left[
+\frac{V_i-V_T}{\Delta_T}
+\right]
+\nonumber\\
+&-
+\left(
+g_i^{\mathrm{E}}+F_{\mathrm{E}}+\xi_i
+\right)
+\left(V_i-V_{\mathrm{E}}\right)
+\nonumber\\
+&-
+\left(
+g_i^{\mathrm{I}}+F_{\mathrm{I}}+\xi_i
+\right)
+\left(V_i-V_{\mathrm{I}}\right)
++
+I_i^{\mathrm{ext}}(t).
+\label{eq:supp_elif}
+\end{align}
+
+Here, \(C_m\) is the membrane capacitance, \(g_{\mathrm{L}}\) is the leak conductance, \(V_{\mathrm{L}}\) is the leak reversal potential, \(V_T\) is the onset voltage of the exponential term, and \(\Delta_T\) controls its steepness. The recurrent excitatory and inhibitory conductances are denoted by \(g_i^{\mathrm{E}}\) and \(g_i^{\mathrm{I}}\), respectively. The constant terms \(F_{\mathrm{E}}\) and \(F_{\mathrm{I}}\) provide tonic background conductances, and \(I_i^{\mathrm{ext}}\) denotes the externally applied trajectory input.
+
+For numerical stability, the exponential argument was capped at 20 in the implementation:
+\begin{equation}
+\exp\left[
+\frac{V_i-V_T}{\Delta_T}
+\right]
+\longrightarrow
+\exp\left[
+\min\left(
+\frac{V_i-V_T}{\Delta_T},
+20
+\right)
+\right].
+\label{eq:supp_exp_cap}
+\end{equation}
+
+The simulation distinguished the exponential onset voltage \(V_T\) from the hard spike-detection threshold \(V_{\mathrm{spk}}\). At discrete time step \(n\), a spike was emitted when
+\begin{equation}
+s_i[n]
+=
+\mathbf{1}
+\left[
+V_i[n]\geq V_{\mathrm{spk}}
+\ \text{and}\
+r_i[n]\leq 0
+\right],
+\label{eq:supp_spike_rule}
+\end{equation}
+where \(r_i[n]\) is the remaining refractory time. Following a spike,
+\begin{equation}
+V_i[n]\leftarrow V_{\mathrm{reset}},
+\qquad
+r_i[n]\leftarrow\tau_{\mathrm{ref}}.
+\label{eq:supp_reset}
+\end{equation}
+
+The membrane potential was held fixed during the refractory period, while synaptic conductances continued to evolve. The refractory timer was updated according to
+\begin{equation}
+r_i[n+1]
+=
+\max\left(
+0,
+r_i[n]-\delta t
+\right).
+\label{eq:supp_refractory}
+\end{equation}
+
+Membrane potentials were integrated using the forward--Euler method:
+\begin{equation}
+V_i[n+1]
+=
+V_i[n]
++
+\frac{\delta t}{C_m}
+\mathcal{I}_i[n],
+\label{eq:supp_euler}
+\end{equation}
+where \(\mathcal{I}_i[n]\) denotes the complete right-hand side of Eq.~\ref{eq:supp_elif} evaluated at time step \(n\).
+
+\subsection{Double-Exponential Synaptic Conductances}
+\label{sec:supp_synapses}
+
+Recurrent spikes generated conductance transients described by normalized double-exponential kernels. For synapse type
+\(\lambda\in\{\mathrm{E},\mathrm{I}\}\), the continuous-time kernel was
+\begin{equation}
+G_{\lambda}(t)
+=
+\frac{
+\exp\left(-t/\tau_{\lambda,d}\right)
+-
+\exp\left(-t/\tau_{\lambda,r}\right)
+}{
+\tau_{\lambda,d}-\tau_{\lambda,r}
+}
+\mathbf{1}[t\geq0],
+\label{eq:supp_synaptic_kernel}
+\end{equation}
+Here \(\tau_{\lambda,r}\) and \(\tau_{\lambda,d}\) are the rise and decay time constants. The factor \(1~\mathrm{ms}\) in the conductance equations converts the inverse-time kernel into a dimensionless multiplier, retaining the numerical scaling used for times expressed in milliseconds.
+
+The recurrent conductance received by neuron \(i\) can equivalently be written as
+\begin{equation}
+g_i^\lambda(t)
+=
+\sum_{j:\lambda_j=\lambda}
+W_{j\rightarrow i}(t)
+\sum_f
+(1~\mathrm{ms})\,G_\lambda
+\left(
+t-t_j^f
+\right),
+\label{eq:supp_conductance_continuous}
+\end{equation}
+where \(t_j^f\) is the time of the \(f\)-th spike emitted by neuron \(j\).
+
+The numerical implementation maintained separate rise and decay state variables,
+\(q_{i,r}^{\lambda}\) and \(q_{i,d}^{\lambda}\). Defining the weighted presynaptic spike input
+\begin{equation}
+S_i^\lambda[n]
+=
+\sum_{j:\lambda_j=\lambda}
+W_{j\rightarrow i}[n]s_j[n],
+\label{eq:supp_weighted_spikes}
+\end{equation}
+
+the two states were updated as
+\begin{equation}
+q_{i,r}^{\lambda}[n+1]
+=
+\exp\left(
+-\frac{\delta t}{\tau_{\lambda,r}}
+\right)
+q_{i,r}^{\lambda}[n]
++
+S_i^\lambda[n],
+\label{eq:supp_rise_update}
+\end{equation}
+
+and
+\begin{equation}
+q_{i,d}^{\lambda}[n+1]
+=
+\exp\left(
+-\frac{\delta t}{\tau_{\lambda,d}}
+\right)
+q_{i,d}^{\lambda}[n]
++
+S_i^\lambda[n].
+\label{eq:supp_decay_update}
+\end{equation}
+
+The effective conductance was
+\begin{equation}
+g_i^\lambda[n+1]
+=
+(1~\mathrm{ms})\,\frac{
+q_{i,d}^{\lambda}[n+1]
+-
+q_{i,r}^{\lambda}[n+1]
+}{
+\tau_{\lambda,d}-\tau_{\lambda,r}
+}.
+\label{eq:supp_effective_conductance}
+\end{equation}
+
+Excitatory and inhibitory spikes were propagated using the same event-driven procedure. The presynaptic cell type determined whether the corresponding weight was added to the excitatory or inhibitory conductance states of the postsynaptic neuron.
+
+\subsection{Background Activity and Initial Conditions}
+\label{sec:supp_background}
+
+Tonic excitatory and inhibitory background conductances were set to
+\begin{equation}
+F_{\mathrm{E}}=F_{\mathrm{I}}=0.01~\mu\mathrm{S}.
+\end{equation}
+
+During training and replay epochs, each neuron additionally received an independent Gaussian perturbation
+\begin{equation}
+\xi_i[n]
+\sim
+\mathcal{N}
+\left(
+0,\sigma_\xi^2
+\right),
+\qquad
+\sigma_\xi=0.005~\mu\mathrm{S}.
+\label{eq:supp_background_noise}
+\end{equation}
+
+The same scalar perturbation \(\xi_i[n]\) was added to the excitatory and inhibitory tonic conductances of neuron \(i\) at that time step:
+\begin{equation}
+F_{\mathrm{E},i}[n]
+=
+F_{\mathrm{E}}+\xi_i[n],
+\qquad
+F_{\mathrm{I},i}[n]
+=
+F_{\mathrm{I}}+\xi_i[n].
+\label{eq:supp_noisy_background}
+\end{equation}
+
+At initialization, membrane potentials were sampled independently from
+\begin{equation}
+V_i[0]
+\sim
+\mathcal{U}
+\left(
+V_{\mathrm{reset}},
+V_{\mathrm{spk}}
+\right).
+\label{eq:supp_initial_voltage}
+\end{equation}
+
+All recurrent synaptic state variables, refractory timers, and plasticity traces were initialized to zero.
+
+Before plasticity or trajectory stimulation began, each circuit underwent a stabilization period of 1,500 simulation steps. Since \(\delta t=0.1~\mathrm{ms}\), this corresponded to
+\begin{equation}
+T_{\mathrm{stabilization}}
+=
+1500\delta t
+=
+150~\mathrm{ms}.
+\end{equation}
+No trajectory input was applied during stabilization, and STDP updates were enabled only after this period.
+
+\subsection{Spike-Timing-Dependent Plasticity}
+\label{sec:supp_stdp}
+
+Plasticity was restricted to recurrent E--E synapses. Connections involving an inhibitory presynaptic or postsynaptic neuron remained fixed throughout training. Conceptually, the temporal learning window was
+\begin{equation}
+\Delta W(\Delta t)
+=
+\begin{cases}
+A_+
+\exp\left(
+-\dfrac{\Delta t}{\tau_+}
+\right),
+&
+\Delta t>0,
+\\[8pt]
+-A_-
+\exp\left(
+\dfrac{\Delta t}{\tau_-}
+\right),
+&
+\Delta t<0,
+\\[8pt]
+0,
+&
+\Delta t=0,
+\end{cases}
+\label{eq:supp_pair_stdp}
+\end{equation}
+
+where
+\begin{equation}
+\Delta t=t_{\mathrm{post}}-t_{\mathrm{pre}}.
+\end{equation}
+
+Positive \(\Delta t\) therefore produced long-term potentiation, whereas negative \(\Delta t\) produced long-term depression.
+
+The implemented rule used exponentially decaying pre- and postsynaptic traces. For every excitatory neuron \(i\),
+\begin{equation}
+x_i^{\mathrm{pre}}[n+1]
+=
+\exp\left(
+-\frac{\delta t}{\tau_+}
+\right)
+x_i^{\mathrm{pre}}[n]
++
+s_i[n],
+\label{eq:supp_pre_trace}
+\end{equation}
+and
+\begin{equation}
+x_i^{\mathrm{post}}[n+1]
+=
+\exp\left(
+-\frac{\delta t}{\tau_-}
+\right)
+x_i^{\mathrm{post}}[n]
++
+s_i[n].
+\label{eq:supp_post_trace}
+\end{equation}
+
+Unlike a purely additive STDP rule, the final implementation used multiplicative soft bounds defined relative to each synapse's own initial weight:
+\begin{equation}
+W_{j\rightarrow i}^{\min}
+=
+0.5W_{j\rightarrow i}^{(0)},
+\qquad
+W_{j\rightarrow i}^{\max}
+=
+1.5W_{j\rightarrow i}^{(0)}.
+\label{eq:supp_weight_bounds}
+\end{equation}
+
+When an excitatory presynaptic neuron \(j\) fired, its outgoing E--E synapses first underwent depression:
+\begin{equation}
+\widetilde{W}_{j\rightarrow i}
+=
+W_{j\rightarrow i}
+-
+A_-x_i^{\mathrm{post}}
+\frac{
+W_{j\rightarrow i}
+-
+W_{j\rightarrow i}^{\min}
+}{
+W_{j\rightarrow i}^{\max}
+-
+W_{j\rightarrow i}^{\min}
+}.
+\label{eq:supp_multiplicative_ltd}
+\end{equation}
+
+The multiplicative factor causes depression to weaken smoothly as the synapse approaches its lower bound.
+
+When an excitatory postsynaptic neuron \(i\) fired, its incoming E--E synapses subsequently underwent potentiation:
+\begin{equation}
+W_{j\rightarrow i}^{\mathrm{new}}
+=
+\widetilde{W}_{j\rightarrow i}
++
+A_+x_j^{\mathrm{pre}}
+\frac{
+W_{j\rightarrow i}^{\max}
+-
+\widetilde{W}_{j\rightarrow i}
+}{
+W_{j\rightarrow i}^{\max}
+-
+W_{j\rightarrow i}^{\min}
+}.
+\label{eq:supp_multiplicative_ltp}
+\end{equation}
+
+Potentiation therefore became progressively weaker as the upper bound was approached. If the presynaptic and postsynaptic neurons fired during the same simulation step, both updates were applied, with the depressive update preceding the potentiating update.
+
+After each plasticity step, weights were clipped as a numerical safeguard:
+\begin{equation}
+W_{j\rightarrow i}
+\leftarrow
+\min\left[
+W_{j\rightarrow i}^{\max},
+\max\left(
+W_{j\rightarrow i}^{\min},
+W_{j\rightarrow i}
+\right)
+\right].
+\label{eq:supp_weight_clipping}
+\end{equation}
+
+No additional synaptic normalization, homeostatic plasticity, or inhibitory plasticity was applied.
+
+\subsection{Moving-Trajectory Input}
+\label{sec:supp_trajectory_input}
+
+The training stimulus was a circular current patch moving along the main diagonal of the lattice. At trajectory position \(m\), the center was
+\begin{equation}
+\mathbf{c}_m
+=
+\left(
+\left\lfloor
+aL+vmT_p
+\right\rfloor,
+\left\lfloor
+aL+vmT_p
+\right\rfloor
+\right),
+\label{eq:supp_trajectory_center}
+\end{equation}
+
+where \(a=0.1\), \(v=0.15\) lattice units per simulation step, and \(T_p=20\) simulation steps. Here, \(T_p\) was the duration of each stimulus position.
+
+The number of discrete positions was
+\begin{equation}
+M
+=
+\left\lfloor
+\frac{(b-a)L}{vT_p}
+\right\rfloor,
+\qquad
+a=0.1,\quad b=0.9,
+\label{eq:supp_number_positions}
+\end{equation}
+which yielded \(M=66\). Because \(vT_p=3\), the center advanced by 3 lattice units along each axis after every position.
+
+For neuron \(i\), the external current during position \(m\) was
+\begin{equation}
+I_i^{\mathrm{ext}}(n)
+=
+I_0
+\mathbf{1}
+\left[
+d_{\mathrm{tor}}
+\left(
+\mathbf{x}_i,\mathbf{c}_m
+\right)
+\leq R
+\right],
+\label{eq:supp_patch_input}
+\end{equation}
+where \(R=6\) lattice units and \(I_0=20~\mathrm{nA}\). The patch was applied to all neurons within the circular region, irrespective of cell type.
+
+Each position lasted
+\begin{equation}
+T_p\delta t
+=
+20\times0.1~\mathrm{ms}
+=
+2~\mathrm{ms}.
+\end{equation}
+
+A complete trajectory therefore lasted
+\begin{equation}
+T_{\mathrm{cycle}}
+=
+MT_p\delta t
+=
+66\times20\times0.1~\mathrm{ms}
+=
+132~\mathrm{ms}.
+\label{eq:supp_cycle_duration}
+\end{equation}
+
+Training consisted of 150 consecutive trajectory repetitions, corresponding to \(19.8~\mathrm{s}\) of plasticity after the initial \(150~\mathrm{ms}\) stabilization period.
+
+For the plasticity-only condition, all trajectory inputs were replaced by zero:
+\begin{equation}
+I_i^{\mathrm{ext}}(n)=0,
+\end{equation}
+while the duration, background fluctuations, STDP rule, network initialization, and numerical integration were otherwise identical to the trajectory-trained condition.
+
+Raw circuits retained their initial recurrent weights without undergoing either trajectory-driven or spontaneous-activity-driven plasticity.
+
+Conditions were paired by random seed so that each comparison used matched initial membrane potentials and stochastic input realizations.
+
+\subsection{Numerical Implementation}
+\label{sec:supp_cuda}
+
+To ensure computational efficiency and exact reproducibility, the simulation was implemented using custom CUDA kernels. Outgoing recurrent connections were stored in a compressed sparse row (CSR) format to optimize event-driven spike propagation, while a corresponding compressed sparse column (CSC) representation was constructed for efficient access to incoming E--E connections during STDP weight updates. Membrane potentials, conductance states, plasticity traces, and synaptic weights were natively tracked in single-precision floating-point format (FP32) to maintain numerical stability. Weight snapshots were downcast to half-precision (FP16) strictly for I/O efficiency during file export, without affecting the internal simulation state.
+
+At each discrete simulation step, the operations were strictly ordered as follows:
+\begin{enumerate}
+    \item Detect spikes and reset the membrane potentials of firing neurons;
+    \item Decay synaptic conductance and plasticity traces;
+    \item Propagate emitted spikes through the sparse recurrent graph;
+    \item Integrate membrane potentials forward by one Euler step;
+    \item Update STDP traces and E--E synaptic weights (active only after the initial stabilization period);
+    \item Increment absolute refractory timers and log requested network states.
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+{\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lll}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Definition} \\
+\midrule
+\multicolumn{3}{l}{\textit{Network architecture}}\\
+\(L\) & \(250\) & Lattice width and height \\
+\(N\) & \(62{,}500\) & Total number of neurons \\
+\(N_{\mathrm{E}}\) & \(46{,}875\) & Number of excitatory neurons \\
+\(N_{\mathrm{I}}\) & \(15{,}625\) & Number of inhibitory neurons \\
+E:I ratio & \(3{:}1\) & Excitatory-to-inhibitory neuron ratio \\
+Boundary condition & Periodic & Two-dimensional toroidal lattice \\
+\midrule
+\multicolumn{3}{l}{\textit{Membrane dynamics}}\\
+\(\delta t\) & \(0.1~\mathrm{ms}\) & Integration time step \\
+\(C_m\) & \(1.0~\mathrm{nF}\) & Membrane capacitance \\
+\(g_{\mathrm{L}}\) & \(0.05~\mu\mathrm{S}\) & Leak conductance \\
+\(V_{\mathrm{L}}\) & \(-70.0~\mathrm{mV}\) & Leak reversal potential \\
+\(V_T\) & \(-60.625~\mathrm{mV}\) & Exponential onset voltage \\
+\(\Delta_T\) & \(6.5625~\mathrm{mV}\) & Exponential slope factor \\
+\(V_{\mathrm{spk}}\) & \(-40.0~\mathrm{mV}\) & Hard spike threshold \\
+\(V_{\mathrm{reset}}\) & \(-75.625~\mathrm{mV}\) & Reset potential \\
+\(V_{\mathrm{E}}\) & \(0.0~\mathrm{mV}\) & Excitatory reversal potential \\
+\(V_{\mathrm{I}}\) & \(-80.0~\mathrm{mV}\) & Inhibitory reversal potential \\
+\(\tau_{\mathrm{ref}}\) & \(5.0~\mathrm{ms}\) & Absolute refractory period \\
+\midrule
+\multicolumn{3}{l}{\textit{Recurrent connectivity and synaptic dynamics}}\\
+\(W_{\mathrm{E}}\) & \(0.18~\mu\mathrm{S}\) & Excitatory weight scale \\
+\(W_{\mathrm{I}}\) & \(0.0578~\mu\mathrm{S}\) & Inhibitory weight magnitude \\
+\(\Sigma_{\mathrm{E}}\) & \(18.0\) & Excitatory spatial decay parameter \\
+\(\Sigma_{\mathrm{I}}\) & \(9\times10^9\) & Uniform inhibitory-weight limit \\
+\(D_{\mathrm{E}}\) & \(45\) & Excitatory connection radius \\
+\(D_{\mathrm{I}}\) & \(45\) & Inhibitory connection radius \\
+\(\tau_{\mathrm{E},r}\) & \(0.3~\mathrm{ms}\) & Excitatory rise time constant \\
+\(\tau_{\mathrm{E},d}\) & \(2.0~\mathrm{ms}\) & Excitatory decay time constant \\
+\(\tau_{\mathrm{I},r}\) & \(0.3~\mathrm{ms}\) & Inhibitory rise time constant \\
+\(\tau_{\mathrm{I},d}\) & \(3.0~\mathrm{ms}\) & Inhibitory decay time constant \\
+\(F_{\mathrm{E}}\) & \(0.01~\mu\mathrm{S}\) & Tonic excitatory conductance \\
+\(F_{\mathrm{I}}\) & \(0.01~\mu\mathrm{S}\) & Tonic inhibitory conductance \\
+\(\sigma_\xi\) & \(0.005~\mu\mathrm{S}\) & Background-noise standard deviation \\
+\midrule
+\multicolumn{3}{l}{\textit{Plasticity}}\\
+\(A_+\) & \(0.015~\mu\mathrm{S}\) & Potentiation amplitude \\
+\(A_-\) & \(0.005~\mu\mathrm{S}\) & Depression amplitude \\
+\(\tau_+\) & \(20.0~\mathrm{ms}\) & Presynaptic trace time constant \\
+\(\tau_-\) & \(30.0~\mathrm{ms}\) & Postsynaptic trace time constant \\
+\(W_{\min}\) & \(0.5W^{(0)}\) & Synapse-specific lower bound \\
+\(W_{\max}\) & \(1.5W^{(0)}\) & Synapse-specific upper bound \\
+Plastic synapses & E--E only & All other recurrent weights fixed \\
+\midrule
+\multicolumn{3}{l}{\textit{Trajectory stimulation}}\\
+\(R\) & \(6\) & Radius of circular current patch \\
+\(I_0\) & \(20~\mathrm{nA}\) & External current within patch \\
+\(v\) & \(0.15\) lattice units/step & Implemented trajectory speed \\
+\(T_p\) & \(20\) steps (\(2~\mathrm{ms}\)) & Duration of one trajectory position \\
+\(M\) & \(66\) & Number of positions per trajectory \\
+\(T_{\mathrm{cycle}}\) & \(132~\mathrm{ms}\) & Duration of one trajectory cycle \\
+Training repetitions & \(150\) & Number of trajectory or control cycles \\
+Stabilization & \(1{,}500\) steps (\(150~\mathrm{ms}\)) & Pre-training stabilization period \\
+\bottomrule
+\end{tabular}
+\par}
+\caption{
+Parameters of the recurrent spiking network used in the main experiments.}
+\label{tab:supp_network_parameters}
+\end{table}
+
+\section{Partial-Cue Trajectory Completion}
+\label{sec:supp_completion}
+
+This analysis asks whether trajectory-specific experience enables the circuit to continue an ordered population sequence after a partial cue has been removed. We define the cue-on ratio as the fraction of the trained trajectory presented before external input was removed. We first define the evaluation and completion metrics, and then show the complete cue-on and cue-off peak-order maps across circuit conditions and cue-on ratios.
+
+\subsection{Evaluation data and peak-order extraction}
+
+For each of 50 matched network initializations, we analyzed Raw, Plasticity-only, and Trajectory-trained weights. Plasticity was disabled during evaluation. A trial presented the first \(1/5,2/5,3/5,\) or \(4/5\) of the 66-position trained trajectory, corresponding to the four cue-on ratios, and then replaced the remaining positions with zero trajectory input. Each stimulus position lasted 20 simulation steps (\(2~\mathrm{ms}\)); hence cue-on and cue-off windows were defined from the known prefix boundary rather than from the observed response. Spikes were pooled in non-overlapping \(5\times5\) spatial blocks and 20-step temporal bins. For each condition and epoch, a pooled unit's peak time was the bin containing its maximum trial-averaged spike count, and units were ranked from early to late peak time. Cue-on and cue-off orders were always estimated separately.
+
+To quantify global completion, we computed the centroids of the earliest and latest quartiles of cue-off ranks and took the cosine between their displacement and the trained direction \((1,1)/\sqrt{2}\). To detect progression that remained local even when late activity weakened, we additionally computed displacements between units separated by \(10\%\) of the rank range and averaged their cosine alignment with the trained direction. Metrics were first averaged across the four cue-on ratios within each seed. Circuit condition was tested with a Friedman test; planned paired comparisons used two-sided Wilcoxon signed-rank tests with Holm correction. Median paired effects and 95\% confidence intervals were obtained by resampling seeds with replacement 10,000 times.
+
+\subsection{Complete peak-order maps across epochs and circuit conditions}
+\label{sec:supp_completion_maps}
+
+The main text shows cue-off peak-order maps from Trajectory-trained circuits to illustrate learned trajectory completion. Here, we provide the complete comparison across both cue-on and cue-off periods and all three circuit conditions. Peak orders were extracted independently in each epoch using the same split-half procedure as in the main analysis, and the resulting spatial ranks were averaged across realizations to identify population units that consistently participated in the sequence.
+
+During cue presentation, firing order followed the externally presented trajectory segment in Raw, Plasticity-only, and Trajectory-trained circuits (Fig.~\ref{fig:supp_cue_on_peak_order_maps}). This confirms that the moving stimulus itself can impose an ordered population response even without trajectory-specific learning. The conditions diverged after cue removal. Raw and Plasticity-only circuits produced firing orders that were largely concentrated near recently stimulated locations or spatially fragmented, whereas Trajectory-trained circuits showed a coherent early-to-late progression from the cue endpoint into the unpresented portion of the learned trajectory (Fig.~\ref{fig:supp_cue_off_peak_order_maps}). The complete comparison therefore distinguishes stimulus-driven sequence structure from internally generated continuation and shows that ordered continuation along the trained path was strongest after trajectory training.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figS_cue_on_peak_order_maps.pdf}
+\caption{
+Peak-firing order during partial trajectory presentation across all circuit conditions.
+Rows are Raw, Plasticity-only, and Trajectory-trained circuits; columns are cue-on ratios \(1/5,2/5,3/5,\) and \(4/5\). Spikes were first summed within non-overlapping \(5\times5\) spatial blocks and 20-step time bins. For each seed and cue-on epoch, counts were smoothed in time with a Gaussian kernel of standard deviation one bin and averaged separately over odd and even trials. A pooled unit was active when its peak smoothed count was at least 0.02 in the full, odd-trial, and even-trial averages, and was reliable when its two split-half peak times differed by at most \(20\%\) of the epoch. If fewer than 20 reliable units were available, all active units became candidates; if more than 150 candidates were available, the 150 with the largest score \(\sqrt{a_{\mathrm{odd}}a_{\mathrm{even}}}/(0.02+\delta_{\mathrm{peak}})\), where \(a\) is peak amplitude and \(\delta_{\mathrm{peak}}\) is the epoch-normalized split-half peak-time difference, were retained. Retained units were ordered by their peak in the full trial average and assigned ranks uniformly from 0 (early) to 1 (late). At each spatial location, color is the mean normalized rank over seeds in which that unit was retained, and marker area increases with its selection frequency across all available seeds. Locations with selection frequency at least 0.10 are shown; when this would leave fewer than ten locations, the upper quartile of finite selection frequencies is shown instead. Horizontal and vertical coordinates give positions on the \(250\times250\) periodic neural sheet. The solid black segment is the trajectory portion actually presented, the dashed gray segment is its unpresented continuation, and the open circle marks cue offset. The 12 maps therefore separate the firing order imposed directly by each partial cue from any post-cue continuation.
+}
+\label{fig:supp_cue_on_peak_order_maps}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figS_cue_off_peak_order_maps.pdf}
+\caption{
+Peak-firing order after cue removal across all circuit conditions.
+The \(3\times4\) layout, spatial axes, trajectory overlays, \(5\times5\) spatial pooling, 20-step temporal binning, split-half stability test, 150-unit cap, across-seed selection-frequency threshold, and marker-area encoding are identical to Fig.~\ref{fig:supp_cue_on_peak_order_maps}. Here the entire selection and ranking procedure is repeated using only post-offset bins: color is the across-seed mean normalized \emph{cue-off} peak rank and is not inherited from the cue-on order. Rows again compare Raw, Plasticity-only, and Trajectory-trained circuits, and columns compare cue-on ratios \(1/5,2/5,3/5,\) and \(4/5\). Each cell therefore depicts the internally generated spatial sequence for one circuit condition and cue-on ratio. Raw and Plasticity-only maps remain predominantly cue-localized or fragmented, whereas the Trajectory-trained row shows an early-to-late progression from the open-circle cue endpoint into the dashed, unpresented portion of the learned path.
+}
+\label{fig:supp_cue_off_peak_order_maps}
+\end{figure}
+
+\section{Population-Level Comparison with Macaque dMFC}
+\label{sec:supp_biology}
+
+This analysis asks whether macaque cortical activity and the recurrent circuit share the same population-level signature: sensory epochs can recruit different neuronal subsets into distinct reliable peak-firing orders that retain trajectory information.
+
+\subsection{Task, recordings, and data type}
+
+We analyzed the published MentalPong dataset of \citet{rajalingham2025dynamic}. Two macaques used a joystick to move a vertical paddle and intercept a ball traveling across a two-dimensional arena with reflecting horizontal boundaries (Fig.~\ref{fig:supp_mentalpong}). On every trial, the ball's initial position, speed, heading, and possible wall bounce varied. The ball was visible early in the trial and subsequently traveled behind a large occluder; the animal therefore had to infer its latent position until interception. Eye and hand movements were unconstrained after initial fixation. The dataset contains extracellular electrophysiological recordings from 1,889 dorsomedial frontal cortex neurons (1,552 from monkey P and 337 from monkey M) during 79 task conditions. The analysis input comprised condition-averaged firing rates arranged as condition \(\times\) neuron \(\times\) time, along with condition-specific visible/occluded masks and the physical variables \(x_0,y_0,d_x,d_y,\) and final target \(y\). Thus, our biological comparison concerns population firing dynamics, not behavior, synaptic weights, or single-trial connectivity.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figS_mentalpong_illustration.pdf}
+\caption{MentalPong task and biological analysis input. The left side shows three example ball trajectories. The black circle is the initial visible ball position, the solid segment is visible motion, and the dashed segment is the unobserved continuation behind the gray occluder; the lower example includes a reflection from the horizontal arena boundary. The vertical rectangle at the right edge is the paddle interception target. The right side identifies the two elements of the biological experiment: extracellular recording from dorsomedial frontal cortex (dMFC) and macaque control of the paddle with a joystick. The neural analysis uses condition-averaged dMFC firing rates, separately masked into visible and occluded epochs, for 79 trajectory conditions. This figure depicts the task and recording source only; it does not show a circuit simulation or model fit. Task illustration adapted from the dataset accompanying \citet{rajalingham2025dynamic}.}
+\label{fig:supp_mentalpong}
+\end{figure}
+
+\subsection{Peak-order reliability and epoch specificity}
+
+Firing rates were z-scored within neuron. Visible and occluded masks were applied separately, and each neuron's peak time was converted to a normalized rank within each condition. Candidate units were required to have valid peaks in at least 95\% of conditions. We selected the largest reliable population order by evaluating candidate set sizes from 50 to 500 units in increments of 10 and requiring split-half Kendall \(\tau\ge0.8\). For each of 200 random condition splits, unit identities were held fixed, while the order was independently re-estimated from each half; the median Kendall correlation quantified reliability.
+
+Epoch specificity was evaluated without reusing the test conditions. In each split, we estimated a source order on one half of conditions and measured its Kendall agreement with held-out peak ranks either in the same epoch or in the other epoch. Specificity was the within-epoch minus cross-epoch agreement. The identical procedure was applied to cue-on and cue-off circuit responses from 20 matched training seeds, allowing comparison of the organizational signature without equating macaque conditions with the network's single trained path.
+
+The comparison concerns reliable, epoch-specific population firing orders, a signature found in all three circuit conditions. Relating this organization to STDP in macaque dMFC would require longitudinal learning recordings and pathway-specific perturbation.
+
+\subsection{Decoding physical variables from peak ranks}
+
+To ask whether condition-to-condition variation in biological peak ranks retained trajectory information, we used the normalized peak ranks of all valid units as features. Separate ridge-regression pipelines were fit for visible and occluded epochs to predict \(x_0,y_0,d_x,d_y,\) and target \(y\). Each pipeline mean-imputed training-set missing values, standardized features, selected the ridge penalty by internal cross-validation, and generated predictions under five-fold condition-level cross-validation. Accuracy was the Pearson correlation between held-out predictions and true values. Significance used 200 target-label permutations, repeating the complete cross-validation procedure; the reported finite-sample value was \(p=(1+\#\{r_{\mathrm{null}}\ge r_{\mathrm{observed}}\})/(1+200)\). Bootstrap confidence intervals resampled the 79 conditions 10,000 times.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figS_biological_alignment.pdf}
+\caption{
+Peak-firing order provides a common population-level description of macaque and circuit activity.
+A, Macaque population orders in the visible (dark green) and occluded (light green) epochs. Each faint point is one condition-specific normalized peak time for one selected neuron; neurons are arranged vertically by the independently estimated population order, and the dark line is the across-condition mean peak time.
+B, The same visualization for a representative Trajectory-trained network during cue on (dark yellow) and cue off (light yellow), using pooled circuit units rather than recorded neurons; each faint point is the normalized peak time from one independently replayed evaluation seed.
+C, Split-half order reliability. Macaque points are Kendall \(\tau\) values from repeated condition splits; SNN points are seed-level median split-half values for Raw, Plasticity-only, and Trajectory-trained circuits. Dark and light shades denote visible/cue-on and occluded/cue-off activity, respectively. Diamonds and error bars show medians and bootstrap 95\% confidence intervals; the dashed line marks the \(\tau=0.8\) reliability criterion used when selecting the largest reliable order.
+D, Epoch specificity measured on held-out data. ``Same'' applies an order estimated in one half of conditions to the same epoch in the other half; ``other'' applies that order to the other epoch. Filled diamonds denote same-epoch transfer and open squares denote cross-epoch transfer. Macaque results are shown first, followed by the three SNN conditions; the ordinate is held-out Kendall \(\tau\).
+E, Five-fold condition-level ridge decoding from macaque peak-rank features. Points show held-out Pearson \(r\) for initial horizontal position \(x_0\), initial vertical position \(y_0\), horizontal velocity \(d_x\), vertical velocity \(d_y\), and final target height \(y_{\mathrm{target}}\); error bars are 95\% bootstrap confidence intervals over the 79 conditions. Purple and lavender denote visible- and occluded-epoch features.
+}
+\label{fig:supp_biological_alignment}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figS_representative_orders_all_conditions.pdf}
+\caption{
+Representative SNN peak orders across every circuit condition.
+Rows show Raw, Plasticity-only, and Trajectory-trained circuits; the left and right columns show cue-on and cue-off activity, respectively. Each row uses the representative trained-network seed selected by the analysis pipeline for that circuit condition. Within a cell, each faint point is the normalized peak time of one pooled unit in one independently replayed evaluation seed, units are ordered vertically by the independently estimated order for that epoch, and the dark line traces the mean normalized peak time across replay seeds. The two columns are sorted independently, so cue-off organization is not imposed by the cue-on order. This \(3\times2\) display exposes which firing-order patterns are present before training, after non-specific plasticity, and after trajectory-specific training.
+}
+\label{fig:supp_biological_orders}
+\end{figure}
+
+\section{Learning-Induced Reorganization of Spontaneous Dynamics}
+\label{sec:supp_dynamics}
+
+This analysis asks whether trajectory experience changes internally generated activity so that spontaneous population dynamics occupy the evoked trajectory subspace and contain statistically ordered spontaneous events.
+
+\subsection{Fractional variance}
+
+For each seed and circuit condition, we collected full-trajectory evoked activity and no-trajectory spontaneous activity with plasticity disabled. Spike counts were averaged across complete cycles, smoothed along time with the prespecified Gaussian kernel, and mean-centered within unit. Singular-value decomposition of the evoked matrix defined its first ten principal axes. Fractional variance was
+\begin{equation}
+\mathrm{FV}=
+\frac{\lVert U_{\mathrm{evoked},10}^{\mathsf T}X_{\mathrm{spont}}\rVert_F^2}
+{\sum_{k=1}^{10}s_{\mathrm{spont},k}^2},
+\end{equation}
+The denominator is the maximum spontaneous variance capturable by a ten-dimensional linear subspace. FV measures alignment relative to this within-condition maximum. The condition-specific basis can itself change with training. Condition effects were tested across the 50 matched seeds with a Friedman test and Holm-corrected paired Wilcoxon tests; confidence intervals resampled seeds 10,000 times.
+
+\subsection{Ordered spontaneous events}
+
+The evoked template was the peak-firing order obtained from the trial-averaged full-trajectory response. Spontaneous population-rate excursions were detected as contiguous above-threshold intervals, with overlapping detections merged. Within each event, participating pooled units were ranked by peak time. An event was labeled ordered when its Kendall agreement with the evoked template exceeded the 95th percentile of event-specific order permutations. We report ordered events per second and the fraction of detected events classified as ordered. The event detector, duration constraints, and permutation count were fixed across Raw, Plasticity-only, and Trajectory-trained data, so condition differences cannot arise from condition-specific threshold selection.
+
+\section{Learned Recurrent Structure}
+\label{sec:supp_structure}
+
+This analysis asks what synaptic structure stores the experienced trajectory and whether learning writes a directionally biased recurrent kernel rather than merely changing overall E--E strength.
+
+\subsection{Directed-connectivity analysis}
+
+We reconstructed the sparse E--E matrix from each saved initialization and final weight tensor. Trajectory populations were the excitatory neurons within radius six of each of the 66 stimulus centers. For every consecutive pair of centers, forward change was the mean final-minus-initial conductance from the earlier to the later population, and reverse change used the opposite direction. Off-path controls were four direction-balanced target populations per transition, matched to the same displacement magnitude and selected with a fixed seed. Metrics were averaged over transitions within seed. To summarize all positive E--E changes as a direction, we multiplied each change by its toroidal presynaptic-to-postsynaptic displacement vector, summed these vectors over connections originating in the traversed region, and computed cosine alignment with \((1,1)/\sqrt{2}\). Fifty matched Trajectory-trained and Plasticity-only seeds were analyzed. Statistics used a Friedman omnibus test where applicable, Holm-corrected two-sided paired Wilcoxon tests, and 10,000-resample bootstrap intervals over seeds.
+
+\section{Topology-Preserving Weight-Shuffle Control}
+\label{sec:supp_shuffle}
+
+This control asks whether the learned dynamics depend specifically on directional recurrent topology, rather than on the marginal distribution, total strength, or distance dependence of E--E weights.
+
+\subsection{Distance-matched shuffle construction and analysis}
+
+For every presynaptic excitatory neuron in each Trajectory-trained network, we grouped its E--E targets by exact squared toroidal distance and randomly permuted final weights only within each group. This operation preserves the neuron's complete outgoing weight multiset, number of synapses, total outgoing strength, and weight-versus-distance profile. It changes only which angular target at a given distance receives each learned weight, thereby removing directional topology without altering marginal strength or spatial range. We generated one paired shuffled network per seed.
+
+Spontaneous FV and ordered-event metrics were recomputed for all 50 intact--shuffled pairs with the same pipeline described above. Partial-cue evaluation was collected independently for 20 pairs at cue-on ratio \(2/5\), with 20 replay trials per network. Cue-off direction correlation was Kendall's \(\tau\) between trajectory position and the temporal activity profile along the hidden path; path activity was mean hidden-path activity relative to the matched normalization used for intact networks. Directional hypotheses were tested by one-sided paired sign-flip tests (100,000 sign permutations), and effect intervals were 10,000-resample bootstrap intervals across seeds.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figS_shuffle_control.pdf}
+\caption{
+Directional recurrent topology is required for learned spontaneous dynamics and cue-off completion.
+A, Schematic of the distance-matched E--E shuffle. For each presynaptic excitatory neuron, the same outgoing weights are reassigned only among targets at the same toroidal distance; line color and width encode weight magnitude. The operation preserves the outgoing weight multiset and distance profile while permuting target direction.
+B, Alignment between the net positive E--E weight-change vector and the trained trajectory direction for intact and shuffled networks.
+C, Spontaneous fractional variance captured by the ten-dimensional evoked subspace.
+D, Frequency of spontaneous events whose within-event peak order exceeds the event-specific 95th-percentile permutation threshold.
+E, Cue-off direction Kendall \(\tau\) at cue-on ratio \(2/5\), measuring whether activity peak time progresses with position along the hidden trajectory.
+In B--E, thin lines connect the same training seed before and after shuffling; colored points are seed-level values; black diamonds and error bars show the median and bootstrap 95\% confidence interval. Brackets report one-sided paired sign-flip tests of intact \(>\) shuffled.
+}
+\label{fig:supp_shuffle_control}
+\end{figure}
+
+\section{Reciprocal-Symmetry Control}
+\label{sec:supp_symmetry}
+
+This control asks whether completion is governed by the directional asymmetry of reciprocal E--E connections, separately from the symmetric spatial scaffold that concentrates recurrent strength around the learned path.
+
+\subsection{Reciprocal intervention and partial-cue analysis}
+
+For each of 20 Trajectory-trained networks, we constructed two paired interventions on reciprocal E--E pairs. The symmetrized network replaced both \(W_{ij}\) and \(W_{ji}\) by \((W_{ij}+W_{ji})/2\), preserving their sum while eliminating reciprocal asymmetry. The reversed network exchanged \(W_{ij}\) and \(W_{ji}\), preserving every pair's two weights while reversing the sign of its asymmetry. Non-E--E connections and all other network parameters were unchanged. We verified each transformed network against 100,000 sampled reciprocal pairs.
+
+Each intact, symmetrized, and reversed network received the same partial cue at cue-on ratio \(2/5\) and one matched replay realization. Spikes were pooled in \(5\times5\) spatial blocks and 20-step time bins. Hidden-path activity was compared with two distance-matched corridors displaced by 35 lattice units perpendicular to the trajectory. Position tracking was Kendall's \(\tau\) between projected path position and peak time among active hidden-corridor units (the 150 strongest were retained when necessary). We also measured hidden-path minus off-path activity and normalized trajectory selectivity. Intact-minus-intervention effects used one-sided paired sign-flip tests with 100,000 permutations and 10,000-resample bootstrap confidence intervals; the six plotted comparisons were Holm-corrected.
+
+Symmetrization reduced position tracking by a median \(\Delta\tau=0.078\) (95\% CI \(0.021\)--\(0.332\), Holm-adjusted \(p=0.0072\)); reversing reciprocal weights increased the deficit to \(\Delta\tau=0.417\) (95\% CI \(0.286\)--\(0.692\), Holm-adjusted \(p=6.00\times10^{-5}\)). Median \(\tau\) changed from \(0.371\) intact to \(0.254\) after symmetrization and \(-0.068\) after reversal. By contrast, path-over-off-path activity and trajectory selectivity did not differ reliably from intact in either intervention (all Holm-adjusted \(p\geq0.358\)). Thus, the symmetric component retains a spatial path scaffold, whereas reciprocal asymmetry contributes to the direction of cue-off propagation.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figS_symmetrized_control.pdf}
+\caption{
+Reciprocal E--E asymmetry determines the direction of cue-off propagation.
+A, Definition of the reciprocal-pair interventions. \(E_i\) is activated earlier and \(E_j\) later along the trained trajectory; arrow width denotes synaptic strength. The intact pair retains the learned inequality \(W_{ij}\neq W_{ji}\). Symmetrization assigns the pairwise mean to both directions, preserving \(W_{ij}+W_{ji}\) while removing the directional component. Reversal exchanges the two weights, preserving the weight pair while flipping its preferred direction. The interventions therefore distinguish the symmetric path scaffold from the sign of reciprocal asymmetry.
+B, Temporal progression after cue removal. For active units in the hidden-path corridor, position-tracking Kendall \(\tau\) tests whether peak time increases from early to late trajectory positions; positive values indicate forward continuation and negative values indicate reverse ordering. Median \(\tau\) fell from \(0.371\) intact to \(0.254\) after symmetrization (median paired \(\Delta\tau=0.078\), 95\% CI \(0.021\)--\(0.332\), \(p_{\mathrm{Holm}}=0.007\)) and to \(-0.068\) after reversal (\(\Delta\tau=0.417\), 95\% CI \(0.286\)--\(0.692\), \(p_{\mathrm{Holm}}<0.001\)). Removing asymmetry weakens forward order, and transposition shifts the median slightly below zero.
+C, Spatial path evidence after cue removal, measured as activity in the unpresented trajectory corridor minus activity in two distance-matched off-path corridors. This contrast remained comparable after symmetrization and reversal (both \(p_{\mathrm{Holm}}\geq0.358\)), showing that the interventions did not abolish localization to the learned path.
+D, Trajectory selectivity after cue removal, defined as path-minus-off-path activity normalized by their summed activity. Selectivity likewise remained comparable across interventions (both \(p_{\mathrm{Holm}}\geq0.358\)), showing that reciprocal asymmetry controls temporal direction rather than the existence of the spatial path representation.
+In B--D, thin lines connect the three versions of the same Trajectory-trained network; colored points are seed-level values and black diamonds show medians. Brackets report Holm-adjusted one-sided paired sign-flip tests comparing intact with each intervention (\(n=20\)).
+}
+\label{fig:supp_symmetrized_control}
+\end{figure}
+
+\section{Recurrent Excitation Silencing Control}
+\label{sec:supp_recurrent}
+
+This control asks whether recurrent E--E transmission is required to execute trajectory continuation after cue removal, separately from its role in generating the cue-on response or maintaining the overall firing rate.
+
+\subsection{Post-offset E--E silencing and rate matching}
+
+To test whether recurrent excitation was required to execute completion rather than merely to establish the cue response, we ran paired single-trial controls at cue-on ratio \(2/5\). Intact and silenced trials used identical trained weights and identical random seeds through cue offset. In the silenced trial, all E--E conductances were set to zero only after the offset; cue-on spike trains were therefore identical by construction. We added independent log-normal background conductance after offset, separately calibrated for excitatory and inhibitory populations within each seed, to match intact post-offset population rates. Calibration replays were distinct from the five formal evaluation replays.
+
+Before analysis, a seed had to satisfy the prespecified quality criterion that both excitatory and inhibitory post-offset rate ratios lay within 15\% of intact values. Forty of 50 seeds passed; exclusions were determined solely from rate matching. In the included set, the median silenced/intact post-offset rate ratios were 0.935 for excitatory and 1.050 for inhibitory neurons, and all ratios lay within the 15\% bound. The cue-on spike-signature Jaccard index was 1.0.
+
+Spikes were pooled in \(5\times5\) blocks and 20-step bins. We quantified (i) hidden-path minus distance-matched off-path activity, (ii) trajectory selectivity, (iii) selectivity in the final hidden segment, (iv) the fraction of hidden positions with positive path evidence, (v) Kendall position-tracking correlation, and (vi) forward-minus-reverse evidence. Definitions and masks were fixed before comparing conditions. Intact-minus-silenced effects used one-sided paired sign-flip tests with 200,000 permutations and 10,000-resample bootstrap confidence intervals across included seeds.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figS_recurrent_control.pdf}
+\caption{
+Post-offset recurrent E--E transmission is necessary for trajectory-selective continuation.
+A, Intervention used to isolate online recurrent propagation. Intact and silenced trials use identical learned weights and random input through cue offset, giving identical cue-on responses. Only after cue removal are E--E conductances set to zero in the silenced trial; E-to-I transmission remains intact, and separately calibrated stochastic conductances \(E(t)\) and \(I(t)\) restore excitatory and inhibitory population rates. Any cue-off difference therefore reflects loss of recurrent E--E transmission rather than different cue encoding or gross excitability.
+B, Rate-matching quality control. Each point plots the E--E-silenced rate against its paired intact rate for cue-on excitatory neurons, cue-off excitatory neurons, or cue-off inhibitory neurons; the diagonal denotes exact equality. All 40 included seeds met the prespecified criterion that both cue-off rate ratios lie within 15\% of one (median silenced/intact ratios: E, \(0.935\); I, \(1.050\)), while cue-on spike patterns were identical. Post-offset population rates were matched within the specified tolerance.
+C, Forward position tracking after cue removal. At each hidden-period time bin, path-minus-off-path evidence was used to decode trajectory position; Kendall \(\tau\) compares this decoded position with the position expected for forward continuation. Silencing reduced \(\tau\) by a median \(0.307\) (95\% CI \(0.195\)--\(0.413\), \(p=5.00\times10^{-6}\)), showing that matched-rate activity without E--E transmission no longer advances coherently along the hidden path.
+D, Direction specificity after cue removal. Forward evidence measures activity at the trajectory position expected at each time, whereas reverse evidence uses the corresponding reverse-order position; their difference is positive only when activity preferentially follows the trained direction. Silencing reduced forward-minus-reverse evidence by \(0.424\) (95\% CI \(0.162\)--\(0.655\), \(p=1.50\times10^{-5}\)), demonstrating that active E--E transmission generates direction-selective continuation rather than merely nonspecific path activity.
+In C--D, thin lines connect intact and silenced trials from the same included seed; points are seed-level values; black diamonds and error bars show medians and bootstrap 95\% confidence intervals. Brackets report one-sided paired sign-flip tests of intact \(>\) silenced.
+}
+\label{fig:supp_recurrent_control}
+\end{figure}
+
+\section{Additional Analyses of Sequence Continuation}
+
+\paragraph{Path confinement and reliability.}
+Among the 40 of 50 seeds that met the prespecified E/I rate-matching criterion in Fig.~\ref{fig:supp_recurrent_control}, 36 showed stronger cue-off activity on the learned path than in matched off-path corridors, 36 showed decoded advance with time, and 33 favored the trained order over reversed order. All three criteria were met by 31 of 40 seeds. Across the 50 seeds in the original alignment analysis, local forward alignment was positive in 50, 49, 47, and 45 seeds at cue fractions \(1/5,2/5,3/5,\) and \(4/5\), respectively. These counts quantify directional continuation and its variability across initializations. The causes of seed-level failures remain unquantified.
+
+\paragraph{Full-input reference and partial-cue advance.}
+With full sensory input, the position decoder achieved a mean absolute error of \(3.1\) positions on the 66-position path (Spearman \(\rho=0.84\)). In the eight-seed cue-off comparison, the ordered condition advanced 20 of the 39 hidden positions (a \(+7.0\)-position contrast) and exceeded its controls in all eight pairs (\(p=0.008\)). The full-input reference measures decoder accuracy when driven. Cue-off path advance and order are the outcomes of the continuation test. Endpoint accuracy and calibration of inferred speed remain unestablished.
+
+\paragraph{Training and cue speed.}
+We trained on the same path for 150 traversals at seven speeds spanning \(0.075\)--\(0.30\) lattice units per simulation step (eight seeds), and tested cues at \(0.075\), \(0.15\), and \(0.30\). The outcome was decoder-ordered post-cue advance relative to a shuffled surrogate. For training speeds in \(0.075\)--\(0.1875\), slower cues supported approximately \(+6\) to \(+10\) positions relative to the surrogate. For example, networks trained at \(0.15\) advanced \(+9.5\) positions with a \(0.075\) cue and \(+7.5\) with a \(0.15\) cue. A \(0.30\) cue disrupted progress across training conditions, and networks trained at \(0.25\)--\(0.30\) failed even when cued at their training speed. The excitatory connection scale, STDP window, and persistence of excitatory conductance could constrain this operating range. This benchmark uses a path through spatially organized populations. Other continuous representations, such as frequency, color, or rotation, offer settings for future tests \citep{langers2012mapping,bohon2016representation,beshkov2024topological}.
+
+\paragraph{Exposure-matched randomized-order control.}
+Across eight paired seeds, ordered and randomized stimulation used matched exposure and yielded mean rates of \(1.17\) and \(1.25~\mathrm{Hz}\), respectively. The ordered condition yielded reported forward and reverse weight summaries of \(0.0097\) and \(0.0015~\mu\mathrm{S}\) (forward/reverse ratio \(6.3\), alignment \(0.99\)); the randomized condition yielded \(0.0053\) and \(0.0057~\mu\mathrm{S}\) (reported ratio \(0.98\)). The reported contrasts favored ordered exposure in all eight pairs (\(p=0.008\)). The control links temporal order to directed weight changes under similar overall rates.
+
+\paragraph{Common evoked basis and ordered-event fractions.}
+On the new evoked basis, the reported FV increased from \(0.055\) to \(0.153\) in all 50 paired seeds (\(p=1.8\times10^{-15}\)). In the event analysis, plasticity alone increased the total detected-event rate from \(3.0\) to \(17.8~\mathrm{Hz}\), while the ordered fraction changed from \(0.056\) to \(0.090\) (Holm-adjusted \(p=0.98\)). Under rate matching, the Trajectory-trained ordered fraction was \(0.49\), with a paired increase of \(0.37\) in 40 of the 48 evaluated pairs (Holm-adjusted \(p=9.5\times10^{-8}\)). Together with the original condition-specific FV and ordered-event rates, these analyses provide evidence for changes in spontaneous geometry and sequence order.
+
+\makeatletter
+\@ifundefined{definition}{\newtheorem{definition}{Definition}}{}
+\@ifundefined{lemma}{\newtheorem{lemma}{Lemma}}{}
+\@ifundefined{theorem}{\newtheorem{theorem}{Theorem}}{}
+\@ifundefined{corollary}{\newtheorem{corollary}{Corollary}}{}
+\@ifundefined{proposition}{\newtheorem{proposition}{Proposition}}{}
+\@ifundefined{assumption}{\newtheorem{assumption}{Assumption}}{}
+\@ifundefined{remark}{\newtheorem{remark}{Remark}}{}
+\makeatother
+\newenvironment{pf}{\par\smallskip\noindent\textit{Proof.}\ \ignorespaces}%
+  {\nobreak\hfill$\blacksquare$\par\smallskip}
+
+\section{Rate Approximation for Learned Sequence Continuation}
+\label{sec:supp_theory}
+
+\subsection{Interpretation and Scope}
+\label{sec:supp_q}
+
+The experiments support recurrent continuation of a single experienced path after partial stimulation. The rate model below gives a conditional interpretation of that result. Along the trained axis, a normalized non-negative excitatory kernel under Assumption~\ref{ass:rate} defines a displacement density. Its recurrent application transports the normalized population profile. If that profile encodes position uncertainty, the transport has the form of a filter prediction step. The first two moments agree with the optimal benchmark only under the conditions in Theorem~\ref{thm:optimality}. Sensory drive contributes a correction term with the form derived in Theorem~\ref{thm:evoked}. These statements describe the reduced model. In the spiking experiments, withdrawing the stimulus reveals ordered advance through positions the circuit is no longer being shown. A pattern moving at speed $v$ passes positions separated by $\Delta$ at a lag $\Delta/v$ on each traversal. A local plasticity rule defined over time can therefore write a spatially directed kernel along the experienced path. Asymmetric kernels also transport activity in continuous attractor models of head direction and grid coding, where the direction is specified by construction. Here, repeated exposure and local plasticity generate the forward asymmetry in the trained circuit.
+
+\subsection{Two Regimes}
+\label{sec:supp_regimes}
+
+The experiments compare activity while the stimulus is visible against activity
+after it is withdrawn. Since every result below is a statement about one of these
+conditions, or about the difference between them, we fix the terms first.
+
+\begin{definition}[Evoked and spontaneous regimes]
+\label{def:regimes}
+Let population activity along the trained direction be a profile $u(r,t)$. The
+\emph{evoked} regime is the dynamics with external drive $I\neq0$, corresponding
+to the visible epoch; the \emph{spontaneous} regime is $I\equiv0$, corresponding
+to the occluded or cue-off epoch.
+\end{definition}
+
+The thesis of this section, proved in the two subsections that follow, is that
+these regimes stand in a specific relation:
+\begin{equation}
+    \underbrace{\text{evoked}}_{\text{prediction}+\text{evidence}}
+    \qquad\text{versus}\qquad
+    \underbrace{\text{spontaneous}}_{\text{prediction alone}} .
+    \label{eq:thesis}
+\end{equation}
+They share a term and differ by one. The trained order survives cue offset
+because the shared term does not depend on the stimulus. This relation also explains why the
+two epochs are not identical, matching the finding that each recruits a
+population into its own reliable order rather than expressing a fading copy.
+
+\subsection{What Prediction Ought to Be}
+\label{sec:supp_normative}
+
+Calling the circuit's continuation a prediction, and later asking whether it is a
+good one, requires a standard that makes no reference to neurons. The natural
+standard is an ideal observer deprived of evidence, which is what we now
+construct.
+
+\begin{definition}[Generative model]
+\label{def:generative}
+The latent state $\mathbf z_t=[x_t,v_t]^{\top}$ evolves under a constant-velocity
+model with process noise,
+\begin{equation}
+    \mathbf z_{t+\Delta t}=\mathbf A\,\mathbf z_t+\boldsymbol\omega_t,
+    \qquad
+    \mathbf A=\begin{bmatrix}1&\Delta t\\0&1\end{bmatrix},
+    \label{eq:generative}
+\end{equation}
+with $\boldsymbol\omega_t\sim\mathcal N(\mathbf 0,\mathbf Q)$. Write
+\begin{equation}
+    q:=\frac{\mathbf Q_{11}}{\Delta t}
+    \label{eq:qdef}
+\end{equation}
+for the \emph{position process-noise rate}: the variance per unit time that
+\eqref{eq:generative} injects into $x$. Sensory evidence $y_t=x_t+\nu_t$,
+$\nu_t\sim\mathcal N(0,\sigma_y^{2})$, is present in the evoked regime and absent
+in the spontaneous one. The stimulus moves at fixed speed, so $v_t\equiv v$
+within a trial; $v$ denotes that speed throughout.
+\end{definition}
+
+The operator $\mathbf A$ states the law being tracked: position advances by
+velocity, velocity persists. Because velocity is fixed within a trial, this law
+acts on position alone as
+\begin{equation}
+    x_{t+\Delta t}=x_t+v\,\Delta t+\omega ,
+    \qquad \omega\sim\mathcal N(0,q\,\Delta t),
+    \label{eq:marginal}
+\end{equation}
+and it is \eqref{eq:marginal} that a filter must propagate when evidence is
+absent.
+
+\begin{remark}[Terminology]
+\label{rem:naming}
+$\mathbf A$ is the standard \emph{constant-velocity} model of target tracking and
+Kalman filtering. It describes the stimulus used in the experiments and nothing
+more. Force, mass, and acceleration appear nowhere, and no claim is made that the
+circuit computes a physical law.
+\end{remark}
+
+An observer watching a noisy, intermittently visible stimulus does not know where
+it is. The most it can hold is a \emph{distribution} over possible positions,
+wide when evidence is poor and narrow when it is good. That distribution, rather
+than any single estimate, is the object the dynamics act on, and the object the
+circuit will be compared against.
+
+\begin{definition}[Belief]
+\label{def:posterior}
+The \emph{belief} at time $t$ is the posterior density over position given all
+evidence so far,
+\begin{equation}
+    b_t(x):=p\big(x_t=x\mid y_{1:t}\big),
+    \label{eq:posterior}
+\end{equation}
+where $y_{1:t}$ denotes the evidence received up to $t$, and is empty in the
+spontaneous regime.
+\end{definition}
+
+An optimal filter maintains $b_t$ by alternating a \emph{prediction} step, which
+propagates it through the dynamics \eqref{eq:marginal}, and an \emph{update}
+step, which folds in new evidence. With evidence absent only prediction occurs,
+and the belief obeys the Chapman--Kolmogorov equation
+\begin{equation}
+    b_{t+\Delta t}(x)=\int p(x\mid x')\,b_t(x')\,\mathrm dx' ,
+    \label{eq:chapman}
+\end{equation}
+with $p(x\mid x')$ the transition density induced by \eqref{eq:generative}.
+
+\begin{proposition}[Optimal prediction]
+\label{prop:normative}
+Under Definition~\ref{def:generative}, suppose the velocity is known, so the
+belief carries no velocity uncertainty, and write $\hat v$ for it. Then in the
+spontaneous regime
+\begin{equation}
+    \frac{\mathrm d}{\mathrm dt}\,\mathbb E[x]=\hat v,
+    \qquad
+    \frac{\mathrm d}{\mathrm dt}\,\mathrm{Var}[x]=q .
+    \label{eq:normative}
+\end{equation}
+The belief \emph{translates at the estimated velocity} while its
+\emph{uncertainty grows}. It neither stands still nor decays toward a stored
+pattern.
+\end{proposition}
+
+\begin{pf}
+Equation~\eqref{eq:chapman} convolves $b_t$ with the transition density; means
+add and variances add under convolution. With velocity known,
+\eqref{eq:generative} gives a position transition density of mean
+$\hat v\,\Delta t$ and variance $q\,\Delta t$. Divide by $\Delta t$ and let
+$\Delta t\to0$.
+\end{pf}
+
+The last sentence of Proposition~\ref{prop:normative} is what makes the
+benchmark discriminating: two natural alternatives to prediction both fail it.
+These alternatives are a persistent pattern that holds position and a decaying trace.
+
+\begin{remark}[Why velocity is taken as known]
+\label{rem:velknown}
+This restriction is not cosmetic. If the belief carries velocity variance
+$\sigma_v^{2}$, propagating \eqref{eq:generative} adds $\sigma_v^{2}t^{2}$ to the
+position variance, which then grows quadratically. The circuit below cannot
+represent that term, because velocity enters its dynamics as a property of the
+kernel rather than as a state variable. Proposition~\ref{prop:normative} is
+therefore stated in the regime the circuit can occupy; the mismatch outside it is
+a limitation of the circuit, recorded under \emph{Scope}.
+\end{remark}
+
+\subsection{What the Circuit Does Without Input}
+\label{sec:supp_spont}
+
+The benchmark is a pair of rates governing a probability distribution. The
+circuit offers firing rates and synaptic weights. Before the two can be compared
+at all, both have to be expressed as distributions.
+
+\begin{assumption}[Rate description]
+\label{ass:rate}
+Along the trained direction, activity is a non-negative profile $u(r,t)$ with
+$\int u\,\mathrm dr\neq0$ obeying
+\begin{equation}
+    \tau_m\,\partial_t u=-u+W*u+I ,
+    \label{eq:dynamics}
+\end{equation}
+where $(W*u)(r)=\int W(r-r')u(r')\,\mathrm dr'$. Here $W$ is the \emph{recurrent
+kernel}: $W(y)$ is the excitatory weight between neurons separated by $y$,
+positive $y$ meaning postsynaptic downstream of presynaptic. $\tau_m$ is an
+effective time constant and $I$ the external drive.
+\end{assumption}
+
+This phenomenological mean-field approximation pools local ensembles along the trained path. It treats static, isotropic recurrent inhibition as a baseline or threshold subtraction and a divisive gain, leaving forward E--E drive in the non-negative kernel. The approximation absorbs inhibitory effects rather than representing their spatiotemporal dynamics. Its accuracy for the full conductance-based spiking network has not been validated.
+
+\begin{definition}[Belief and learned transition density]
+\label{def:belief}
+Because the recurrent excitatory weights are non-negative, activity and kernel
+both normalize to probability densities:
+\begin{equation}
+\begin{aligned}
+    b(x)&:=\frac{u(x)}{\int u(x')\,\mathrm dx'} ,\\[3pt]
+    T(y)&:=\frac{W(y)}{\int W(y')\,\mathrm dy'} .
+\end{aligned}
+    \label{eq:belief}
+\end{equation}
+We call $b$ the circuit's \emph{belief} over position and $T$ its \emph{learned
+transition density} over displacements. Throughout,
+$W_k:=\int y^{k}W(y)\,\mathrm dy$ is the $k$th moment of the kernel, so
+$W_0=\int W(y)\,\mathrm dy$ is the total recurrent gain. Mean and variance under
+the circuit's belief are written
+\begin{equation}
+\begin{aligned}
+    \mathbb E_b[x]&:=\int x\,b(x)\,\mathrm dx ,\\[2pt]
+    \mathrm{Var}_b[x]&:=\int\big(x-\mathbb E_b[x]\big)^{2}b(x)\,\mathrm dx .
+\end{aligned}
+    \label{eq:Eb}
+\end{equation}
+These are the circuit's counterparts of the two quantities
+Proposition~\ref{prop:normative} constrains, and the subscript $b$ marks that the
+average is taken under the circuit's belief rather than under the true posterior.
+\end{definition}
+
+\begin{remark}[Non-negativity within the reduction]
+\label{rem:nonneg}
+Dividing by an integral produces a probability density only if the object being normalized is non-negative. If $W$ were negative at some separations, the resulting $T$ would take negative values and could not serve as a transition density. Under Assumption~\ref{ass:rate}, $W$ represents only the effective excitatory component. Plasticity in the simulated circuit is confined to excitatory synapses, and inhibition is uniform within its coupling range. The approximation absorbs inhibitory interactions into the baseline and gain; a structured inhibitory kernel could invalidate the non-negativity argument. With $I\equiv0$, a non-negative initial profile stays non-negative: wherever $u(r)=0$, \eqref{eq:dynamics} gives $\tau_m\partial_t u(r)=(W*u)(r)\ge0$.
+\end{remark}
+
+\begin{remark}[What the belief reading assumes]
+\label{rem:encoding}
+Normalizing a non-negative profile makes it a distribution. Theorem~\ref{thm:prediction} describes transport of any admissible initial profile, including a bump placed by hand with no relation to training. Interpreting the normalized profile as a positional belief is an additional assumption. Under that interpretation, the profile evolves by a prediction step with dynamics fixed by the recurrent kernel. The theorem constrains the profile's moment dynamics under the reduced model; the simulations do not establish that the activity encodes a posterior.
+\end{remark}
+
+Definition~\ref{def:belief} merely \emph{calls} $T$ a transition density, which
+is a name rather than a fact. It is earned only if the circuit's update is
+literally \eqref{eq:chapman}, and it is.
+
+\begin{lemma}[Prediction as belief propagation]
+\label{lem:ck}
+Let $\alpha:=\delta t/\tau_m\le1$ and let $\delta$ be the point mass at zero. A
+single step of \eqref{eq:dynamics} with $I\equiv0$ satisfies
+\begin{equation}
+    b_{t+\delta t}=T_{\mathrm{eff}}*b_t ,
+    \label{eq:ck_circuit}
+\end{equation}
+where
+\begin{equation}
+    T_{\mathrm{eff}}
+    :=\frac{(1-\alpha)\,\delta+\alpha W_0\,T}{(1-\alpha)+\alpha W_0}
+    \label{eq:Teff}
+\end{equation}
+is a probability density: a mixture of staying in place and propagating through
+$T$. Its mean and variance are $\hat v_W\,\delta t$ and $q_W\,\delta t$ to
+leading order, with $\hat v_W,q_W$ as in Definition~\ref{def:vq}.
+\end{lemma}
+
+\begin{pf}
+The Euler step is $u_{t+\delta t}=(1-\alpha)u_t+\alpha(W*u_t)$. Writing $W=W_0T$
+and dividing by $\int u_{t+\delta t}=[(1-\alpha)+\alpha W_0]\int u_t$ gives
+\eqref{eq:ck_circuit} with \eqref{eq:Teff}. Both mixture components are
+non-negative and integrate to one, so $T_{\mathrm{eff}}$ is a density. Its mean is
+$\alpha W_1+O(\alpha^{2})$ and its second moment $\alpha W_2+O(\alpha^{2})$.
+\end{pf}
+
+The normalized rate update is a Chapman--Kolmogorov step with the effective displacement density \(T_{\mathrm{eff}}\). Its retention component $(1-\alpha)\delta$ has zero displacement and contributes no leading-order displacement moments.
+
+Propagation on its own says nothing about how fast the belief moves or how
+quickly it spreads, which are the two quantities
+Proposition~\ref{prop:normative} constrains.
+
+\begin{theorem}[Belief transport]
+\label{thm:prediction}
+Under Assumption~\ref{ass:rate} with $I\equiv0$, for every initial profile,
+\begin{equation}
+    \frac{\mathrm d}{\mathrm dt}\,\mathbb E_b[x]=\frac{W_1}{\tau_m} ,
+    \qquad
+    \frac{\mathrm d}{\mathrm dt}\,\mathrm{Var}_b[x]=\frac{W_2}{\tau_m} ,
+    \label{eq:circuit_prediction}
+\end{equation}
+exactly. Both rates are constant in time, independent of the shape of the
+activity profile, and independent of the total recurrent gain $W_0$.
+\end{theorem}
+
+\emph{Idea of the proof.} Track total activity, the first moment, and the second
+moment of $u$. Convolution adds moments, so the three obey a closed linear
+system. The growth factor $(W_0-1)$ enters all three identically, and dividing by
+total activity cancels it, leaving only $W_1$ and $W_2$.
+
+\begin{pf}
+Write $m_k=\int r^{k}u\,\mathrm dr$. Substituting $r=y+r'$ in
+$\int r^{k}(W*u)\,\mathrm dr$ gives $W_0m_0$ for $k=0$, $W_1m_0+W_0m_1$ for
+$k=1$, and $W_2m_0+2W_1m_1+W_0m_2$ for $k=2$. Hence \eqref{eq:dynamics} with
+$I\equiv0$ yields
+\begin{equation*}
+\begin{aligned}
+\tau_m\dot m_0&=(W_0-1)\,m_0 ,\\
+\tau_m\dot m_1&=(W_0-1)\,m_1+W_1m_0 ,\\
+\tau_m\dot m_2&=(W_0-1)\,m_2+2W_1m_1+W_2m_0 .
+\end{aligned}
+\end{equation*}
+For the mean,
+\begin{equation*}
+\begin{aligned}
+\tau_m\frac{\mathrm d}{\mathrm dt}\Big(\frac{m_1}{m_0}\Big)
+&=\frac{\tau_m\dot m_1\,m_0-m_1\,\tau_m\dot m_0}{m_0^{2}}\\
+&=\frac{W_1m_0^{2}}{m_0^{2}}\;=\;W_1 ,
+\end{aligned}
+\end{equation*}
+the $(W_0-1)$ terms cancelling. The same cancellation gives
+$\tau_m\,\mathrm d(m_2/m_0)/\mathrm dt=2W_1\mathbb E_b[x]+W_2$ and
+$\tau_m\,\mathrm d(\mathbb E_b[x]^{2})/\mathrm dt=2W_1\mathbb E_b[x]$; their
+difference is $W_2$.
+\end{pf}
+
+Both rates are independent of two things one might expect to matter. A narrow
+profile and a broad one have their means displaced at the same rate, so nothing
+depends on the circuit holding any particular activity pattern; and $W_0$, which
+decides whether total activity grows or decays, drops out of both rates
+entirely.
+
+\begin{definition}[Circuit velocity and diffusion]
+\label{def:vq}
+The two rates in \eqref{eq:circuit_prediction} are written
+\begin{equation}
+    \hat v_W:=\frac{W_1}{\tau_m} ,
+    \qquad
+    q_W:=\frac{W_2}{\tau_m} .
+    \label{eq:vq}
+\end{equation}
+\end{definition}
+
+\begin{remark}[Velocity and diffusion are not independent]
+\label{rem:coupling}
+These two quantities cannot be set separately. Writing $W=W_0T$ gives
+$W_2=W_0\mathrm{Var}(T)+W_1^{2}/W_0$, and substituting $W_1=\tau_m\hat v_W$,
+\begin{equation}
+    q_W=\frac{W_0\,\mathrm{Var}(T)}{\tau_m}+\frac{\tau_m\,\hat v_W^{2}}{W_0}
+    \;\;\ge\;\;\frac{\tau_m\,\hat v_W^{2}}{W_0} .
+    \label{eq:coupling}
+\end{equation}
+Faster prediction forces at least quadratically more diffusion. The second term
+is not an artefact of the decomposition: for a kernel that is a pure
+displacement, $\mathrm{Var}(T)=0$ and yet the belief still broadens at
+$W_2/\tau_m$, because \eqref{eq:dynamics} mixes remaining in place with being
+displaced, which is itself a random walk. The consequence for optimality is taken
+up in Remark~\ref{rem:opt_caveats}.
+\end{remark}
+
+\begin{corollary}[Spontaneous activity predicts]
+\label{cor:prediction}
+Placing \eqref{eq:normative} and \eqref{eq:circuit_prediction} side by side,
+\begin{equation}
+\begin{aligned}
+\text{ideal observer:}\quad
+&\tfrac{\mathrm d}{\mathrm dt}\mathbb E[x]=\hat v,
+&&\tfrac{\mathrm d}{\mathrm dt}\mathrm{Var}[x]=q,\\[2pt]
+\text{circuit:}\quad
+&\tfrac{\mathrm d}{\mathrm dt}\mathbb E_b[x]=\hat v_W,
+&&\tfrac{\mathrm d}{\mathrm dt}\mathrm{Var}_b[x]=q_W,
+\end{aligned}
+    \label{eq:sidebyside}
+\end{equation}
+The two pairs have the same form under $\hat v\mapsto\hat v_W$ and $q\mapsto q_W$. The kernel's first two moments parameterize drift and diffusion in the reduced dynamics.
+\end{corollary}
+
+The two calculations were carried out independently: one concerned an ideal
+observer and mentioned no neurons, the other concerned network dynamics and
+mentioned no probability. That they yield the same pair of equations is what
+licenses reading spontaneous activity as inference. An untrained circuit, whose
+kernel is symmetric, has $W_1=0$ and therefore $\hat v_W=0$: its belief does not
+move. The difference between trained and untrained circuits is thus the
+difference between a circuit that predicts and one that does not.
+
+\subsection{What the Circuit Does With Input}
+\label{sec:supp_evoked}
+
+So far the drive has been switched off, which covers only the occluded half of
+the experiment. Restoring it costs one additional term in the same calculation,
+and that term is precisely what distinguishes the two regimes of
+Definition~\ref{def:regimes}.
+
+\begin{theorem}[Evoked belief dynamics]
+\label{thm:evoked}
+Let
+\begin{equation}
+\begin{aligned}
+    x_I&:=\frac{\int r\,I(r)\,\mathrm dr}{\int I(r)\,\mathrm dr} ,\\[3pt]
+    \kappa&:=\frac{\int I(r)\,\mathrm dr}{\int u(r)\,\mathrm dr} ,
+\end{aligned}
+    \label{eq:drive}
+\end{equation}
+be the position the drive indicates and its strength relative to ongoing
+activity. Then under Assumption~\ref{ass:rate},
+\begin{equation}
+    \frac{\mathrm d}{\mathrm dt}\,\mathbb E_b[x]
+    =\hat v_W+\frac{\kappa}{\tau_m}\big(x_I-\mathbb E_b[x]\big) ,
+    \label{eq:evoked}
+\end{equation}
+exactly. The first term is the prediction of Theorem~\ref{thm:prediction}; the
+second is a correction pulling the belief toward the observed position.
+\end{theorem}
+
+\begin{pf}
+Let $J_k=\int r^{k}I\,\mathrm dr$. Including $I$ in \eqref{eq:dynamics} gives
+$\tau_m\dot m_0=(W_0-1)m_0+J_0$ and
+$\tau_m\dot m_1=(W_0-1)m_1+W_1m_0+J_1$, hence
+\begin{equation*}
+\begin{aligned}
+\tau_m\frac{\mathrm d}{\mathrm dt}\Big(\frac{m_1}{m_0}\Big)
+&=\frac{\tau_m\dot m_1\,m_0-m_1\,\tau_m\dot m_0}{m_0^{2}}\\
+&=W_1+\frac{J_1}{m_0}-\frac{m_1}{m_0}\cdot\frac{J_0}{m_0} ,
+\end{aligned}
+\end{equation*}
+the $(W_0-1)$ terms cancelling as before. Substituting $J_1/J_0=x_I$ and
+$J_0/m_0=\kappa$ collapses the last two terms to $\kappa(x_I-\mathbb E_b[x])$.
+\end{pf}
+
+\begin{remark}[The correction is not an optimal gain]
+\label{rem:notkalman}
+Equation~\eqref{eq:evoked} has the \emph{form} of a filter update but not the
+gain of one. An optimal gain scales with current uncertainty. In the Kalman
+case, $K=PH^{\top}(HPH^{\top}+R)^{-1}$ grows as the belief broadens,
+whereas $\kappa/\tau_m$ depends only on the ratio of drive to ongoing activity
+and is blind to $\mathrm{Var}_b$. A circuit that is highly uncertain therefore
+does not weight evidence more heavily, as an optimal observer would.
+Theorem~\ref{thm:evoked} establishes that evidence enters as a correction toward
+the observed position; it does not establish that the correction is optimally
+weighted.
+\end{remark}
+
+\begin{corollary}[The two regimes]
+\label{cor:spont}
+Setting $I\equiv0$ gives $\kappa=0$, and \eqref{eq:evoked} reduces to
+Theorem~\ref{thm:prediction}. The spontaneous regime runs prediction alone; the
+evoked regime runs prediction plus correction. This is \eqref{eq:thesis}, now
+proved.
+\end{corollary}
+
+\begin{remark}[The regimes are not equivalent]
+\label{rem:not_equiv}
+It is tempting to say spontaneous activity simply replays evoked activity, since
+one kernel drives both. Equation~\eqref{eq:evoked} shows why that is too strong:
+they differ by the correction term, and coincide only when the belief already
+sits where the drive indicates, $\mathbb E_b[x]=x_I$, or when the drive is
+negligible, $\kappa\to0$. This matches the empirical finding that each epoch
+recruits a population into its own reliable order because the two regimes are
+generated by different equations that share a term.
+\end{remark}
+
+\begin{remark}[Precision weighting, derived not posited]
+\label{rem:precision}
+Equation~\eqref{eq:evoked} is a continuous-time filter: prediction plus a gain
+times the discrepancy between observed and believed position. The gain
+$\kappa/\tau_m$ is not free. By \eqref{eq:drive}, it is the ratio of external
+drive to ongoing recurrent activity, so a circuit with weak input weights its
+prediction heavily and one with strong input weights the evidence heavily. One
+consequence is directional: during tracking the steady-state error follows
+$\operatorname{sign}(v-\hat v_W)$, so a circuit whose prediction is too slow
+trails the stimulus and one too fast runs ahead. We give no closed form for the
+magnitude, which depends on $\kappa$ and is not in general stationary.
+\end{remark}
+
+\subsection{Where the Prediction Comes From}
+\label{sec:supp_learning}
+
+Nothing so far has constrained $W$; the results hold for any kernel.
+Corollary~\ref{cor:prediction} gives the circuit a prediction velocity
+$W_1/\tau_m$ without explaining why $W_1$ should be non-zero at all, or why it
+should point along the trained direction rather than against it. Those are
+questions about learning, and answering them brings in the plasticity rule of the
+Methods.
+
+\begin{assumption}[Correlation reduction]
+\label{ass:corr}
+Weights change slowly relative to activity, so pair-based STDP reduces to a
+correlation rule \citep{kempter1999hebbian}. With
+$\tau=t_{\mathrm{post}}-t_{\mathrm{pre}}$ and the window of the Methods
+\begin{equation}
+    K(\tau)=
+    \begin{cases}
+        \ A_+e^{-\tau/\tau_+}, & \tau>0,\\[2pt]
+        -A_-e^{\ \tau/\tau_-}, & \tau<0,
+    \end{cases}
+    \label{eq:window}
+\end{equation}
+$A_+,A_->0$, the expected weight change at separation $\Delta$ is
+\begin{equation}
+    \overline{\Delta W}(\Delta)\;\propto\;
+    \int K(\tau)\,C_\Delta(\tau)\,\mathrm d\tau ,
+    \label{eq:corr_rule}
+\end{equation}
+the overbar denoting an average over the training epoch and $C_\Delta$ the
+correlation between a postsynaptic neuron and a presynaptic neuron $\Delta$
+upstream. The multiplicative bounds of
+Eqs.~\eqref{eq:supp_multiplicative_ltd}--\eqref{eq:supp_multiplicative_ltp}
+rescale weight changes without altering their sign.
+\end{assumption}
+
+\emph{Why a temporal rule produces a spatial kernel.} This is the mechanical
+heart of the account, and it is a kinematic observation rather than a fact about
+plasticity. A pattern traveling at speed $v$ reaches the neuron at $r$ a time
+$\Delta/v$ after it reached the neuron at $r-\Delta$. Every synapse spanning the
+distance $\Delta$ therefore experiences the \emph{same} spike lag on every
+traversal,
+\begin{equation}
+    \tau=\frac{\Delta}{v} ,
+    \label{eq:timespace}
+\end{equation}
+and accumulates whatever weight change the window assigns to that lag. Motion
+thus converts the plasticity window from a function of time into a function of
+distance: reading $K$ against $\Delta$ rather than against $\tau$ gives the
+learned kernel directly, with $v$ as the conversion factor, and the finite width
+of the stimulus contributing only a blur. A rule that knows nothing about space
+writes a spatial asymmetry, and the direction of that asymmetry is inherited from
+the direction of the motion. The results that follow are consequences of
+\eqref{eq:timespace}.
+
+\begin{lemma}[Learned kernel]
+\label{lem:learned}
+Let the stimulus translate at speed $v$ and $\psi$ be the resulting co-moving
+profile, $u(r,t)=\psi(r-vt)$. Let
+\begin{equation}
+    \Phi(y):=\big\langle\psi(\xi)\,\psi(\xi-y)\big\rangle_\xi
+    \label{eq:Phi}
+\end{equation}
+be its autocorrelation, which is even, and $P:=\int\Phi(y)\,\mathrm dy$. Then
+\begin{equation}
+    \overline{\Delta W}(\Delta)\;\propto\;
+    \Big[\tfrac1vK\big(\tfrac{\cdot}{v}\big)*\Phi\Big](\Delta) ,
+    \label{eq:learned}
+\end{equation}
+the window rescaled from time to space by $v$, then blurred by $\Phi$. Let
+$W_{\mathrm{odd}}$ be its odd part, the amount by which training favors forward
+over backward at each separation:
+\begin{equation}
+    W_{\mathrm{odd}}(\Delta)
+    :=\tfrac12\big[\overline{\Delta W}(\Delta)-\overline{\Delta W}(-\Delta)\big].
+    \label{eq:odddef}
+\end{equation}
+In the sharp-profile limit $\Phi\to P\,\delta$,
+\begin{equation}
+\begin{split}
+    W_{\mathrm{odd}}(\Delta)\;\propto\;
+    \frac{P\,\operatorname{sign}(\Delta)}{2v}
+    \Big[&A_+e^{-|\Delta|/(v\tau_+)}\\[-2pt]
+    &+A_-e^{-|\Delta|/(v\tau_-)}\Big],
+\end{split}
+    \label{eq:odd}
+\end{equation}
+strictly positive for $\Delta>0$: training strengthens forward synapses relative
+to backward ones. This is the forward band reported in the population
+weight-change matrix of the main text.
+\end{lemma}
+
+\begin{pf}
+\emph{Step 1 (correlation).} In the moving coordinate $\xi:=r-vt$, the
+presynaptic neuron at $r-\Delta$ at time $t-\tau$ has argument
+$\xi-\Delta+v\tau$, so
+$C_\Delta(\tau)=\langle\psi(\xi)\psi(\xi-\Delta+v\tau)\rangle_\xi
+=\Phi(\Delta-v\tau)$, peaking where $\tau=\Delta/v$.
+\emph{Step 2 (weight change).} Substituting into \eqref{eq:corr_rule} and
+changing variables to $\sigma=v\tau$ gives \eqref{eq:learned}.
+\emph{Step 3 (odd part).} With $\Phi=P\delta$,
+$\overline{\Delta W}(\Delta)\propto\tfrac{P}{v}K(\Delta/v)$. For $\Delta>0$,
+\eqref{eq:window} gives $K(\Delta/v)=A_+e^{-\Delta/(v\tau_+)}$ and
+$K(-\Delta/v)=-A_-e^{-\Delta/(v\tau_-)}$; inserting both into \eqref{eq:odddef}
+subtracts a negative from a positive, which is why the amplitudes add.
+\end{pf}
+
+\emph{From weight change to kernel.} Theorem~\ref{thm:prediction} refers to the
+trained kernel $W$; Lemma~\ref{lem:learned} gives the change training produced.
+They are related by $W=W_{\mathrm{init}}+\overline{\Delta W}$, and the initial
+connectivity is symmetric, contributing nothing to the first moment:
+\begin{equation}
+    W_1=\int y\,\overline{\Delta W}(y)\,\mathrm dy .
+    \label{eq:W1_link}
+\end{equation}
+The circuit's velocity is therefore set entirely by what training added.
+
+\begin{proposition}[Learned velocity]
+\label{prop:velocity}
+Let $\mu_1:=\int\tau K(\tau)\,\mathrm d\tau$. Then
+$\mu_1=A_+\tau_+^{2}+A_-\tau_-^{2}$ and
+\begin{equation}
+    \hat v_W=\eta\,v ,
+    \qquad
+    \eta\;\propto\;\frac{P\,\mu_1}{\tau_m} ,
+    \label{eq:gain}
+\end{equation}
+so the velocity the circuit learns is proportional to the speed it was trained
+at, with a constant fixed by the plasticity window and $\tau_m$ alone, and
+independent of the shape of the activity profile.
+\end{proposition}
+
+\begin{pf}
+By \eqref{eq:W1_link} and \eqref{eq:vq} we need the first moment of
+\eqref{eq:learned}. For a convolution
+$m_1(f*g)=m_1(f)m_0(g)+m_0(f)m_1(g)$; here $g=\Phi$ is even so $m_1(\Phi)=0$,
+leaving $W_1\propto m_1(f)P$ with $f(\Delta)=\tfrac1vK(\Delta/v)$. Substituting
+$\Delta=v\tau$,
+\begin{equation*}
+    m_1(f)=\frac1v\int\Delta\,K\!\Big(\frac{\Delta}{v}\Big)\mathrm d\Delta
+    =v\int\tau K(\tau)\,\mathrm d\tau=v\,\mu_1 .
+\end{equation*}
+For $\mu_1$, potentiation contributes
+$\int_0^\infty\tau A_+e^{-\tau/\tau_+}\mathrm d\tau=A_+\tau_+^{2}$; on the
+depression lobe $\tau=-\sigma$ gives $A_-\tau_-^{2}$, positive because $\tau$ and
+$K$ are both negative there.
+\end{pf}
+
+\begin{remark}[Why depression helps rather than hinders]
+\label{rem:ltd}
+One expects a depressive lobe to work against learning, since it removes weight.
+It does not work against the \emph{direction}. Potentiating forward synapses
+tilts the kernel forward; depressing backward synapses tilts it forward too,
+by removing weight from the backward side. Both increase $W_1$ and hence the
+learned velocity, which is why the lobes enter \eqref{eq:odd} and \eqref{eq:gain}
+with the same sign. For the parameters of the Methods the depressive lobe
+supplies $A_-\tau_-^{2}/\mu_1\approx43\%$ of the learned velocity; retaining only
+the potentiation branch would miss it.
+\end{remark}
+
+\subsection{Conditions for Matching the First Two Moments}
+\label{sec:supp_optimality}
+
+Predicting is not the same as predicting \emph{correctly}. A circuit running the
+trained order at half the true speed, or at twice it, would still reproduce every
+qualitative phenomenon reported: forward connectivity, spontaneous replay,
+completion of a partial cue. Distinguishing these cases requires saying what
+correctness means, and the comparison turns out to reduce to a single measurable
+number.
+
+\begin{theorem}[Optimality condition]
+\label{thm:optimality}
+Let $v$ and $q$ be the stimulus speed and position process-noise rate of
+Definition~\ref{def:generative}, and suppose the visible epoch supplies enough
+evidence that the filter's velocity estimate has converged, $\hat v=v$. A circuit
+trained at speed $v$ reproduces the first two moments of the optimal prediction
+if and only if
+\begin{equation}
+    \eta=1
+    \qquad\text{and}\qquad
+    q_W=q ,
+    \label{eq:optimality}
+\end{equation}
+with $\eta$ from \eqref{eq:gain}. If $\eta<1$ the circuit lags the true position
+during occlusion; if $\eta>1$ it overshoots. The error accumulates linearly with
+occlusion duration, at rate $|1-\eta|\,v$.
+\end{theorem}
+
+\begin{pf}
+Proposition~\ref{prop:normative} gives the optimal rates as $\hat v$ and $q$;
+Theorem~\ref{thm:prediction} gives the circuit's as $\hat v_W$ and $q_W$. By
+Corollary~\ref{cor:prediction} the two obey the same equations, so the moments
+agree exactly when $\hat v_W=\hat v$ and $q_W=q$. With $\hat v=v$ and
+$\hat v_W=\eta v$, the first becomes $\eta=1$; after occlusion of duration $t$
+the accumulated error is $|1-\eta|\,v\,t$.
+\end{pf}
+
+The value of Theorem~\ref{thm:optimality} is that it makes a normative question
+empirical. Optimality is not a property one can inspect a circuit for; but $\eta$
+is a ratio of two measurable speeds, and \eqref{eq:optimality} says exactly which
+value of that ratio corresponds to correct prediction, with the sign of the
+deviation predicting whether the circuit trails or leads.
+
+\begin{remark}[Two caveats]
+\label{rem:opt_caveats}
+First, \eqref{eq:optimality} matches two moments, not the whole distribution.
+Two moments are the most that can be claimed because the optimal posterior of a
+linear--Gaussian model has every cumulant beyond the second equal to zero,
+whereas the circuit has $\mathrm d\kappa_3/\mathrm dt=W_3/\tau_m>0$ by
+Remark~\ref{rem:cumulants} below. The circuit is provably not an exact Bayesian
+filter. The departure does not, however, worsen with occlusion duration: $\kappa_2$
+and $\kappa_3$ both grow linearly, so the standardized skewness
+$\kappa_3/\kappa_2^{3/2}$ decays as $t^{-1/2}$ and the belief becomes
+progressively more Gaussian. The shape mismatch is largest early in the occluded
+interval and shrinks thereafter, even as the third cumulant accumulates. Second,
+the two
+conditions in \eqref{eq:optimality} are not independent: by
+Remark~\ref{rem:coupling}, $q_W\ge\tau_m\hat v_W^{2}/W_0$, so fixing the velocity
+fixes a lower bound on the process noise, and a circuit tuned to $\eta=1$ cannot
+also be tuned to $q_W=q$ unless $q$ exceeds that bound. Optimality in both
+moments is therefore generically unattainable. What the circuit can achieve is a
+correct velocity with a process noise it does not control, the remainder of $q_W$
+being set by the pre-existing symmetric connectivity that plasticity barely
+alters. Note also that \eqref{eq:gain} fixes
+$\eta$ only up to the constant hidden in \eqref{eq:learned}, which absorbs the
+learning rate and traversal count; $\eta$ is measured, not computed from $A_\pm$
+and $\tau_\pm$ alone.
+\end{remark}
+
+\subsection{Consequences}
+\label{sec:supp_consequences}
+
+The results so far describe the cumulants of a belief, whereas the experiments
+report completed sequences and firing orders. Bridging the two yields one
+explanation and one warning.
+
+\begin{corollary}[Partial-cue completion]
+\label{cor:completion}
+If a partial cue establishes a belief centered at $x_{\mathrm{cue}}$ and input is then removed,
+the belief advances to $x_{\mathrm{cue}}+\hat v_Wt$ with variance growing at $q_W$. The uncued
+portion is traversed in the trained order. In an untrained circuit $W_1=0$, hence
+$\hat v_W=0$, and the belief stays at $x_{\mathrm{cue}}$.
+\end{corollary}
+
+\begin{pf}
+Theorem~\ref{thm:prediction} with initial mean $x_{\mathrm{cue}}$.
+\end{pf}
+
+Completion is thus \emph{transport}, not pattern recall: nothing about the uncued
+positions is stored, and they are visited because the learned transition density
+carries the belief through them. This is why a prediction-based account requires
+no memory of the trajectory's remainder. It requires only a current state and a rule,
+which also explains why the local displacement alignment reported in the main text stays positive
+across all cue-on ratios: it estimates the sign of $\hat v_W$, which does not
+depend on how much was cued.
+
+\begin{remark}[Why diffusion does not defeat completion]
+\label{rem:resolvable}
+Theorem~\ref{thm:prediction} has the belief both translating and broadening, so
+one might expect spreading eventually to wash out the traversal. It does not, and
+the reason is a mismatch of exponents: displacement grows as $\hat v_Wt$ while
+spread grows as $\sqrt{\mathrm{Var}_b(0)+q_Wt}$, so their ratio increases roughly
+as $\sqrt t$ and a completed sequence becomes \emph{more} resolvable as it
+proceeds. What the competition sets is a minimum time, the crossing point of
+$\hat v_W^{2}t^{2}=\mathrm{Var}_b(0)+q_Wt$, below which displacement is smaller
+than the belief's width and no order is detectable. This is the quantity to
+compare against the shortest occlusion interval used.
+\end{remark}
+
+\begin{remark}[Where transport stops]
+\label{rem:boundary}
+The convolution in \eqref{eq:dynamics} presumes a kernel that depends only on
+separation, which holds within the region the stimulus traversed. Beyond that
+region training added nothing, the kernel remains symmetric, $W_1=0$ locally, and
+by Theorem~\ref{thm:prediction} the belief ceases to advance. Termination at the
+end of the learned trajectory is therefore predicted rather than imposed, and it
+supplies a further test: the distance over which cue-off transport persists
+should match the extent of the trained region rather than the size of the sheet.
+\end{remark}
+
+\begin{remark}[All cumulants, and the forward tail]
+\label{rem:cumulants}
+Theorem~\ref{thm:prediction} is the first two cases of a pattern. By
+Lemma~\ref{lem:ck} the belief is repeatedly convolved with $T_{\mathrm{eff}}$,
+and cumulants add under convolution, so the $k$th cumulant obeys
+\begin{equation}
+    \frac{\mathrm d\kappa_k}{\mathrm dt}=\frac{W_k}{\tau_m}
+    \qquad (k\ge1),
+    \label{eq:cumulants}
+\end{equation}
+since $T_{\mathrm{eff}}$ has $k$th cumulant $\alpha W_k+O(\alpha^{2})$. The case
+$k=3$ matters: odd moments of a symmetric kernel vanish, so $W_3$, like $W_1$, is
+contributed entirely by training, and is positive for a forward-biased kernel.
+The belief does not merely translate and broaden. It acquires a growing
+\emph{forward skew}.
+
+Two consequences deserve separating. The third cumulant grows without bound, but
+so does the second, so the \emph{standardized} skewness
+$\kappa_3/\kappa_2^{3/2}$ falls as $t^{-1/2}$: repeated convolution Gaussianises
+the belief, as the central limit theorem requires. The shape departure from a
+Gaussian posterior is therefore transient in relative terms, and the forward tail
+is therefore most visible early in the occluded interval.
+\end{remark}
+
+\begin{remark}[Which speed the theory predicts]
+\label{rem:centroid}
+The skew carries a warning for measurement. Theorem~\ref{thm:prediction} governs
+the \emph{centroid}, and in simulations of \eqref{eq:dynamics} the centroid speed
+matched $W_1/\tau_m$ to four decimal places. Peak-based estimates do not, and do
+not agree with one another: the speed of the profile's spatial maximum and the
+speed obtained by regressing per-neuron peak times on position differ from the
+centroid speed and from each other, and both shift substantially with the
+amplitude threshold and time window used. This is expected once the profile is
+skewed, since the centroid is displaced from the mode by an amount that itself
+grows; but it means a speed estimated from peak firing times is not a stable
+estimator of $\hat v_W$, and a mismatch would reflect the estimator rather than
+the mechanism. Speeds compared against $\hat v_W$ should use the population
+centroid. Firing \emph{order} is better behaved: restricting to neurons whose
+peak amplitude exceeds a modest fraction of the maximum (ten per cent sufficed in
+all cases tested), peak times were monotonic in position without exception, with
+violations only among near-threshold neurons behind the cue location.
+\end{remark}
+
+\begin{remark}[What gain independence does not say]
+\label{rem:gain_caution}
+Theorem~\ref{thm:prediction} says the rates do not depend on $W_0$ \emph{given}
+$W_1$ and $W_2$; it does not say rescaling the kernel is harmless. Under
+$W\mapsto\lambda W$ every moment scales and the drift becomes $\lambda
+W_1/\tau_m$. This matters because inhibition, though uniform here, contributes an
+effective rescaling of the recurrent drive: the kernel in \eqref{eq:dynamics} is
+the \emph{effective} one, differing from stored excitatory weights by a factor
+set by the operating point.
+\end{remark}
+
+\begin{remark}[Relation to the drift--diffusion form]
+\label{rem:advection}
+Readers expecting a partial differential equation will find it here. When the
+kernel is narrow relative to the belief, expanding the convolution in
+\eqref{eq:dynamics} to second order gives
+\begin{equation}
+    \partial_t b+\hat v_W\,\partial_x b
+    =\tfrac12\,q_W\,\partial_x^{2}b ,
+    \label{eq:driftdiff}
+\end{equation}
+the Fokker--Planck equation of the constant-velocity model: advection at
+$\hat v_W$, diffusion at $q_W$. We state results through
+Theorem~\ref{thm:prediction} instead, for two reasons. The differential form is a
+truncation valid only for a narrow kernel and easy to sign incorrectly; and
+truncating at second order forces every higher cumulant to zero, so
+\eqref{eq:driftdiff} cannot produce the skew of Remark~\ref{rem:cumulants}.
+\end{remark}
+
+\subsection{Scope}
+\label{sec:supp_scope}
+
+\emph{Rate description.} Assumption~\ref{ass:rate} replaces the spiking network
+with a rate profile and omits rate saturation and the excitatory--inhibitory
+balance preventing runaway activity. Discrepancies between the fitted kernel and actual cue-off population transport would help assess the accuracy of this approximation in the conductance-based network.
+
+\emph{Correlation reduction.} Assumption~\ref{ass:corr} bridges the plasticity
+rule to the kernel. The multiplicative bounds rescale $\hat v_W$, so they affect
+its absolute calibration but not its predicted direction.
+
+\emph{Prediction and sensory drive.} The reduced dynamics have the first-two-moment form of the benchmark prediction step. The correction in Theorem~\ref{thm:evoked} has a filter's form with a distinct gain (Remark~\ref{rem:notkalman}). The derivation leaves the evoked variance undetermined.
+
+\emph{Interpretation of normalized activity.} As in Remark~\ref{rem:encoding}, identifying normalized activity with a positional belief is an assumption. The analysis constrains how that quantity moves, while what it represents remains an empirical question.
+
+\emph{Fixed kernel and velocity.} In the rate approximation, velocity enters through the kernel, so the state occupies a single slice of \eqref{eq:generative} and has no distribution over velocity (Remark~\ref{rem:velknown}). In the spiking simulations, some changes in cue speed preserve ordered progression within a bounded operating range. Those tests measure relative advance along the learned path. Accurate tracking at a new speed and storage of several trajectories remain unestablished. Velocity-gated asymmetric coupling is one possible extension \citep{zhang1996representation,burak2009accurate}.
+
+\emph{No variational claim.} We do not derive the plasticity rule from a
+variational objective, and no result requires one: Lemma~\ref{lem:learned} and
+Theorem~\ref{thm:prediction} depend only on the asymmetry of $K$ and the moments
+of $W$.
+
+\subsection{Relation to Prior Work}
+\label{sec:supp_prior}
+
+That a causal plasticity window applied to a moving pattern produces asymmetric
+connectivity underlies the classical account of experience-dependent asymmetric
+expansion and backward shift of hippocampal place fields
+\citep{blum1996model,mehta1997experience,mehta2000experience}, and the
+correlation form of Assumption~\ref{ass:corr} is standard
+\citep{kempter1999hebbian,song2000competitive}; STDP has been read as a
+predictive rule in the temporal-difference sense \citep{rao2001predictive}. That
+an asymmetric weight component translates an activity pattern is the mechanism of
+continuous attractor models of head-direction and grid coding, where the
+asymmetry is installed by construction and gated by a velocity signal
+\citep{zhang1996representation,burak2009accurate}. \citet{liu2020biologically} used a synapse-local, STDP-consistent rule and asymmetric connections among fully visible binary units to store multiple sequences. Here, directed connectivity in a conductance-based E--I circuit reorganizes spontaneous activity and supports continuation of one partially cued sequence. The reduction relates the first and second kernel moments to drift and diffusion under explicit assumptions. It also shows how the direction of the STDP-induced bias enters the drift and states the conditions for matching the benchmark. This connects the analysis to internal simulation and predictive accounts
+\citep{stachenfeld2017hippocampus,battaglia2013simulation,saponati2023sequence,%
+izhikevich2006polychronization,liu2009embedding,palmer2013formation,%
+fiete2010spiketime}.
+
+\section{Extended Background on Ongoing Dynamics}
+
+Spontaneous cortical activity spans much of the state space recruited by sensory input \citep{luczak2009spontaneous,molnar2020transient}. The instantaneous ongoing state shapes the magnitude, latency, variability, and perceptual consequences of responses \citep{podvalny2019dual}, motivating accounts in which sensory responses modulate dynamics already present in the unstimulated circuit \citep{ringach2009spontaneous,miconi2016spontaneous}. Repeated exposure changes response statistics and functional connectivity, partial cues reactivate learned ensembles, and reactivation together with homeostatic plasticity can maintain the connectivity that supports them \citep{litwinkumar2014formation}. Reactivation also preserves temporal order during awake rest and sleep and contributes to memory stabilization \citep{skaggs1996replay,diba2007forward,ji2007coordinated,grosmark2021reactivation}. The main text reviews the complementary evidence on replay, learned ensembles, and the influence of ongoing activity on sensory responses.
+
+\FloatBarrier
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
